@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "prop-sheep",
+    "name": "棉花泡芙小羊",
+    "category": "生物",
+    "layer": "prop",
+    "footprint": [1, 1],
+    "heightTier": "low",
+    "interactiveType": "bounce",
+    "behavior": "sheep",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [-0.03, 0.25, 0],
+        "size": [0.46, 0.23, 0.34],
+        "radius": 0.1,
+        "color": "#fff9f0"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.15, 0.36, 0.02],
+        "radius": 0.105,
+        "segments": 14,
+        "color": "#fffcf7"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.05, 0.37, -0.05],
+        "radius": 0.095,
+        "segments": 14,
+        "color": "#f6efe2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.04, 0.34, 0.11],
+        "radius": 0.085,
+        "segments": 12,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.05, 0.34, -0.11],
+        "radius": 0.085,
+        "segments": 12,
+        "color": "#f5ecde"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.26, 0.13],
+        "radius": 0.075,
+        "segments": 12,
+        "color": "#fffcf7"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.26, -0.13],
+        "radius": 0.075,
+        "segments": 12,
+        "color": "#f6efe2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.27, 0.28, 0],
+        "radius": 0.062,
+        "segments": 12,
+        "color": "#fffaf2"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0.22, 0.29, 0],
+        "size": [0.2, 0.19, 0.2],
+        "radius": 0.08,
+        "color": "#fae9d4"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.19, 0.39, 0],
+        "radius": 0.074,
+        "segments": 12,
+        "color": "#fffcf6"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.23, 0.38, -0.04],
+        "radius": 0.046,
+        "segments": 10,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "capsule",
+        "position": [0.15, 0.31, -0.125],
+        "radius": 0.032,
+        "length": 0.055,
+        "rotation": [28, 0, 12],
+        "color": "#e2be9e"
+      },
+      {
+        "kind": "capsule",
+        "position": [0.15, 0.31, 0.125],
+        "radius": 0.032,
+        "length": 0.055,
+        "rotation": [-28, 0, 12],
+        "color": "#e2be9e"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.17, 0.3, -0.125],
+        "radius": 0.018,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.17, 0.3, 0.125],
+        "radius": 0.018,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.315, 0.315, -0.052],
+        "radius": 0.019,
+        "segments": 10,
+        "color": "#3d3530"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.315, 0.315, 0.052],
+        "radius": 0.019,
+        "segments": 10,
+        "color": "#3d3530"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.326, 0.323, -0.046],
+        "radius": 0.008,
+        "segments": 6,
+        "color": "#ffffff"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.326, 0.323, 0.046],
+        "radius": 0.008,
+        "segments": 6,
+        "color": "#ffffff"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.326, 0.275, 0],
+        "radius": 0.015,
+        "segments": 8,
+        "color": "#f6889a"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.305, 0.262, -0.072],
+        "radius": 0.023,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.305, 0.262, 0.072],
+        "radius": 0.023,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.34, 0.245, 0.024],
+        "radius": 0.018,
+        "segments": 8,
+        "color": "#74c057"
+      },
+      {
+        "kind": "torus",
+        "position": [0.13, 0.24, 0],
+        "radius": 0.1,
+        "tube": 0.016,
+        "rotation": [0, 90, 0],
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.21, 0.168, 0],
+        "radius": 0.026,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "capsule",
+        "position": [-0.14, 0.095, -0.11],
+        "radius": 0.03,
+        "length": 0.06,
+        "color": "#e5d9c8"
+      },
+      {
+        "kind": "capsule",
+        "position": [0.13, 0.095, -0.11],
+        "radius": 0.03,
+        "length": 0.06,
+        "color": "#e5d9c8"
+      },
+      {
+        "kind": "capsule",
+        "position": [-0.14, 0.095, 0.11],
+        "radius": 0.03,
+        "length": 0.06,
+        "color": "#d9ccb8"
+      },
+      {
+        "kind": "capsule",
+        "position": [0.13, 0.095, 0.11],
+        "radius": 0.03,
+        "length": 0.06,
+        "color": "#d9ccb8"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.14, 0.02, -0.11],
+        "radius": 0.028,
+        "height": 0.04,
+        "radialSegments": 10,
+        "color": "#7d5a44"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.13, 0.02, -0.11],
+        "radius": 0.028,
+        "height": 0.04,
+        "radialSegments": 10,
+        "color": "#7d5a44"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.14, 0.02, 0.11],
+        "radius": 0.028,
+        "height": 0.04,
+        "radialSegments": 10,
+        "color": "#7d5a44"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.13, 0.02, 0.11],
+        "radius": 0.028,
+        "height": 0.04,
+        "radialSegments": 10,
+        "color": "#7d5a44"
+      }
+    ]
+  },
+  {
+    "id": "prop-haystack",
+    "name": "焦糖金黄草垛",
+    "category": "草料",
+    "layer": "prop",
+    "footprint": [1, 1],
+    "heightTier": "low",
+    "behavior": "haystack",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.15, 0],
+        "size": [0.76, 0.3, 0.54],
+        "radius": 0.12,
+        "color": "#e0b35c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.3, 0],
+        "size": [0.58, 0.16, 0.42],
+        "radius": 0.075,
+        "color": "#f5d380"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.39, 0],
+        "size": [0.36, 0.1, 0.26],
+        "radius": 0.045,
+        "color": "#fae196"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.13, 0],
+        "radius": 0.33,
+        "tube": 0.02,
+        "rotation": [90, 0, 0],
+        "color": "#b87b3c"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.26, 0],
+        "radius": 0.28,
+        "tube": 0.018,
+        "rotation": [90, 0, 0],
+        "color": "#c98b44"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.22, 0.38, 0.06],
+        "radius": 0.032,
+        "height": 0.16,
+        "rotation": [0, 0, 28],
+        "radialSegments": 10,
+        "color": "#cf9d48"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.21, 0.39, -0.06],
+        "radius": 0.028,
+        "height": 0.15,
+        "rotation": [0, 0, -24],
+        "radialSegments": 10,
+        "color": "#f7de94"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.06, 0.41, 0.12],
+        "radius": 0.026,
+        "height": 0.13,
+        "rotation": [22, 0, -12],
+        "radialSegments": 10,
+        "color": "#e8bf68"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.34, 0.18, 0.14],
+        "radius": 0.022,
+        "height": 0.16,
+        "rotation": [12, 0, 58],
+        "radialSegments": 8,
+        "color": "#f5d380"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.34, 0.16, -0.1],
+        "radius": 0.022,
+        "height": 0.16,
+        "rotation": [-12, 0, -56],
+        "radialSegments": 8,
+        "color": "#cf9d48"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.26, 0.05, 0.24],
+        "radius": 0.048,
+        "segments": 10,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.19, 0.04, 0.27],
+        "radius": 0.036,
+        "segments": 10,
+        "color": "#a8d49b"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.095, 0.25],
+        "radius": 0.026,
+        "segments": 10,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.115, 0.25],
+        "radius": 0.013,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.1, 0.44, 0.06],
+        "radius": 0.024,
+        "segments": 10,
+        "color": "#e85d75"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.11, 0.456, 0.06],
+        "radius": 0.01,
+        "segments": 8,
+        "color": "#3d3530"
+      }
+    ]
+  },
+  {
+    "id": "furn-wood-fence",
+    "name": "奶油木矮栅栏",
+    "category": "围栏",
+    "layer": "furniture",
+    "footprint": [2, 1],
+    "heightTier": "low",
+    "connectGroup": "fence_wood",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [-0.84, 0.22, 0],
+        "size": [0.14, 0.44, 0.14],
+        "radius": 0.035,
+        "color": "#b8845c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0.84, 0.22, 0],
+        "size": [0.14, 0.44, 0.14],
+        "radius": 0.035,
+        "color": "#b8845c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.21, 0],
+        "size": [0.13, 0.42, 0.13],
+        "radius": 0.03,
+        "color": "#b8845c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [-0.84, 0.455, 0],
+        "size": [0.17, 0.038, 0.17],
+        "radius": 0.012,
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0.84, 0.455, 0],
+        "size": [0.17, 0.038, 0.17],
+        "radius": 0.012,
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.435, 0],
+        "size": [0.16, 0.034, 0.16],
+        "radius": 0.012,
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.84, 0.478, 0],
+        "radius": 0.022,
+        "segments": 10,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.84, 0.478, 0],
+        "radius": 0.022,
+        "segments": 10,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.46, 0],
+        "radius": 0.02,
+        "segments": 10,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.36, 0],
+        "size": [1.92, 0.09, 0.105],
+        "radius": 0.028,
+        "color": "#e0b27c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.2, 0],
+        "size": [1.92, 0.08, 0.095],
+        "radius": 0.025,
+        "color": "#cf9c6a"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [-0.42, 0.28, 0],
+        "size": [0.68, 0.048, 0.06],
+        "radius": 0.014,
+        "rotation": [0, 0, 14],
+        "color": "#c48f64"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0.42, 0.28, 0],
+        "size": [0.68, 0.048, 0.06],
+        "radius": 0.014,
+        "rotation": [0, 0, -14],
+        "color": "#c48f64"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.84, 0.36, 0.056],
+        "radius": 0.012,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.36, 0.056],
+        "radius": 0.012,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.84, 0.36, 0.056],
+        "radius": 0.012,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.62, 0.045, 0.11],
+        "radius": 0.045,
+        "segments": 10,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.55, 0.038, 0.13],
+        "radius": 0.034,
+        "segments": 10,
+        "color": "#a8d49b"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.64, 0.09, 0.12],
+        "radius": 0.022,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.58, 0.026, -0.11],
+        "radius": 0.012,
+        "height": 0.052,
+        "radialSegments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.58, 0.06, -0.11],
+        "radius": 0.028,
+        "segments": 10,
+        "color": "#e85d75"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.57, 0.075, -0.09],
+        "radius": 0.008,
+        "segments": 6,
+        "color": "#fff8ee"
+      }
+    ]
+  },
+  {
+    "id": "prop-campfire",
+    "name": "星空围炉篝火",
+    "category": "交互",
+    "layer": "prop",
+    "footprint": [1, 1],
+    "heightTier": "low",
+    "interactiveType": "toggle",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "cylinder",
+        "position": [0, 0.018, 0],
+        "radius": 0.36,
+        "height": 0.036,
+        "radialSegments": 20,
+        "color": "#6e5a4b"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.042, 0],
+        "radius": 0.21,
+        "height": 0.022,
+        "radialSegments": 16,
+        "color": "#d4522a"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.052, 0],
+        "radius": 0.13,
+        "height": 0.018,
+        "radialSegments": 14,
+        "color": "#ff8e3c"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.06, 0.08],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#3d3530"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.08, 0.06, -0.06],
+        "radius": 0.026,
+        "segments": 8,
+        "color": "#3d3530"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.29, 0.072, 0],
+        "radius": 0.068,
+        "segments": 10,
+        "color": "#b4aca0"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.29, 0.072, 0],
+        "radius": 0.066,
+        "segments": 10,
+        "color": "#9f978c"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.074, 0.29],
+        "radius": 0.07,
+        "segments": 10,
+        "color": "#c7bfb2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.072, -0.29],
+        "radius": 0.068,
+        "segments": 10,
+        "color": "#a8a095"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.21, 0.07, 0.21],
+        "radius": 0.064,
+        "segments": 10,
+        "color": "#d5cec2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.21, 0.07, -0.21],
+        "radius": 0.064,
+        "segments": 10,
+        "color": "#b4aca0"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.21, 0.07, 0.21],
+        "radius": 0.062,
+        "segments": 10,
+        "color": "#9f978c"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.21, 0.07, -0.21],
+        "radius": 0.064,
+        "segments": 10,
+        "color": "#c7bfb2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.12, 0.064, 0.27],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#a8a095"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.12, 0.064, -0.27],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#d5cec2"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.07, 0.115, 0.03],
+        "radius": 0.044,
+        "height": 0.34,
+        "rotation": [0, 0, 70],
+        "radialSegments": 12,
+        "color": "#9c6b47"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.07, 0.115, -0.03],
+        "radius": 0.044,
+        "height": 0.34,
+        "rotation": [0, 0, -70],
+        "radialSegments": 12,
+        "color": "#7f5539"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.02, 0.125, 0.07],
+        "radius": 0.04,
+        "height": 0.32,
+        "rotation": [72, 0, 12],
+        "radialSegments": 12,
+        "color": "#8c5f3f"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.02, 0.125, -0.07],
+        "radius": 0.04,
+        "height": 0.32,
+        "rotation": [-72, 0, -12],
+        "radialSegments": 12,
+        "color": "#9c6b47"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.21, 0.16, 0.04],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#e6be94"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.21, 0.16, -0.04],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#e6be94"
+      },
+      {
+        "kind": "capsule",
+        "position": [0.26, 0.145, 0.24],
+        "radius": 0.011,
+        "length": 0.24,
+        "rotation": [-34, 0, 32],
+        "color": "#8f6d4c"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.18, 0.21, 0.16],
+        "radius": 0.024,
+        "height": 0.036,
+        "rotation": [-34, 0, 32],
+        "radialSegments": 12,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "capsule",
+        "position": [0, 0.25, 0],
+        "radius": 0.055,
+        "length": 0.16,
+        "color": "#ff9648"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.02, 0.37, 0.01],
+        "radius": 0.062,
+        "segments": 12,
+        "color": "#ffe172"
+      }
+    ]
+  },
+  {
+    "id": "prop-windmill",
+    "name": "童话奶油风车",
+    "category": "交互",
+    "layer": "prop",
+    "footprint": [2, 2],
+    "heightTier": "high",
+    "interactiveType": "toggle",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "cylinder",
+        "position": [0, 0.11, -0.18],
+        "radius": 0.48,
+        "height": 0.22,
+        "radialSegments": 8,
+        "color": "#a89886"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.23, -0.18],
+        "radius": 0.41,
+        "height": 0.04,
+        "radialSegments": 8,
+        "color": "#d8cfc2"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.04, 0.27],
+        "size": [0.34, 0.08, 0.16],
+        "radius": 0.02,
+        "color": "#c7bfb2"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.82, -0.18],
+        "radius": 0.3,
+        "height": 1.16,
+        "radialSegments": 18,
+        "color": "#fff6e8"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.56, -0.18],
+        "radius": 0.305,
+        "tube": 0.02,
+        "rotation": [90, 0, 0],
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 1.02, -0.18],
+        "radius": 0.305,
+        "tube": 0.02,
+        "rotation": [90, 0, 0],
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 1.38, -0.18],
+        "radius": 0.315,
+        "tube": 0.03,
+        "rotation": [90, 0, 0],
+        "color": "#e6be94"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 1.46, -0.18],
+        "radius": 0.37,
+        "height": 0.14,
+        "radialSegments": 18,
+        "color": "#d67a62"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 1.56, -0.18],
+        "radius": 0.25,
+        "height": 0.12,
+        "radialSegments": 18,
+        "color": "#e28b74"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 1.65, -0.18],
+        "radius": 0.13,
+        "height": 0.08,
+        "radialSegments": 16,
+        "color": "#d67a62"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 1.71, -0.18],
+        "radius": 0.045,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 1.755, -0.18],
+        "radius": 0.01,
+        "height": 0.08,
+        "radialSegments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.78, -0.18],
+        "size": [0.16, 0.016, 0.014],
+        "radius": 0.004,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.26, 0.11],
+        "size": [0.24, 0.38, 0.07],
+        "radius": 0.03,
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.25, 0.13],
+        "size": [0.19, 0.33, 0.05],
+        "radius": 0.025,
+        "color": "#8c5c3f"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.24, 0.16],
+        "radius": 0.016,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.82, 0.11],
+        "size": [0.18, 0.2, 0.05],
+        "radius": 0.02,
+        "color": "#d6ab82"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.82, 0.128],
+        "size": [0.13, 0.15, 0.024],
+        "radius": 0.01,
+        "color": "#ffe8a3"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.7, 0.14],
+        "size": [0.24, 0.06, 0.07],
+        "radius": 0.016,
+        "color": "#b8845c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.05, 0.75, 0.15],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.05, 0.75, 0.15],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.38, 0.15, 0.18],
+        "radius": 0.15,
+        "segments": 12,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.38, 0.13, 0.15],
+        "radius": 0.13,
+        "segments": 12,
+        "color": "#a8d49b"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.39, 0.25, 0.22],
+        "radius": 0.04,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.36, 0.22, 0.19],
+        "radius": 0.036,
+        "segments": 10,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.25, 0.06],
+        "size": [0.13, 0.13, 0.22],
+        "radius": 0.03,
+        "color": "#8c5c3f"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 1.25, 0.215],
+        "radius": 0.048,
+        "segments": 12,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.25, 0.18],
+        "size": [0.052, 1.06, 0.04],
+        "radius": 0.012,
+        "rotation": [0, 0, 42],
+        "color": "#b8845c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.25, 0.18],
+        "size": [0.052, 1.06, 0.04],
+        "radius": 0.012,
+        "rotation": [0, 0, -42],
+        "color": "#b8845c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.25, 0.18],
+        "size": [0.16, 0.92, 0.022],
+        "radius": 0.01,
+        "rotation": [0, 0, 42],
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 1.25, 0.18],
+        "size": [0.16, 0.92, 0.022],
+        "radius": 0.01,
+        "rotation": [0, 0, -42],
+        "color": "#f6e2c4"
+      }
+    ]
+  },
+  {
+    "id": "prop-garden-fountain",
+    "name": "天使奶油喷泉池",
+    "category": "交互",
+    "layer": "prop",
+    "footprint": [2, 2],
+    "heightTier": "high",
+    "interactiveType": "toggle",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "cylinder",
+        "position": [0, 0.04, 0],
+        "radius": 0.94,
+        "height": 0.08,
+        "radialSegments": 8,
+        "color": "#e8dacc"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.15, 0],
+        "radius": 0.88,
+        "height": 0.18,
+        "radialSegments": 8,
+        "color": "#f5ecdf"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.24, 0],
+        "radius": 0.84,
+        "tube": 0.06,
+        "rotation": [90, 0, 0],
+        "color": "#fff9f2"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.22, 0],
+        "radius": 0.78,
+        "height": 0.08,
+        "radialSegments": 28,
+        "color": "#82d4e3"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.42, 0.262, 0.34],
+        "radius": 0.12,
+        "height": 0.014,
+        "radialSegments": 16,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.44, 0.262, -0.32],
+        "radius": 0.1,
+        "height": 0.014,
+        "radialSegments": 16,
+        "color": "#a8d49b"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.42, 0.285, 0.34],
+        "radius": 0.042,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.42, 0.312, 0.34],
+        "radius": 0.02,
+        "segments": 8,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.42, 0],
+        "radius": 0.15,
+        "height": 0.44,
+        "radialSegments": 20,
+        "color": "#e8dacc"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.56, 0],
+        "radius": 0.165,
+        "tube": 0.024,
+        "rotation": [90, 0, 0],
+        "color": "#f6d7b8"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.68, 0],
+        "radius": 0.42,
+        "height": 0.12,
+        "radialSegments": 24,
+        "color": "#fff9f2"
+      },
+      {
+        "kind": "torus",
+        "position": [0, 0.73, 0],
+        "radius": 0.39,
+        "tube": 0.032,
+        "rotation": [90, 0, 0],
+        "color": "#f6d7b8"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.72, 0],
+        "radius": 0.34,
+        "height": 0.05,
+        "radialSegments": 20,
+        "color": "#94e3f0"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.41, 0.71, 0],
+        "radius": 0.032,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.41, 0.71, 0],
+        "radius": 0.032,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.71, 0.41],
+        "radius": 0.032,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.71, -0.41],
+        "radius": 0.032,
+        "segments": 10,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 0.92, 0],
+        "radius": 0.095,
+        "height": 0.36,
+        "radialSegments": 16,
+        "color": "#fff9f2"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0, 1.12, 0],
+        "radius": 0.22,
+        "height": 0.08,
+        "radialSegments": 20,
+        "color": "#fff9f2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 1.22, 0],
+        "radius": 0.075,
+        "segments": 14,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.84, 0.295, 0],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.84, 0.295, 0],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.295, 0.84],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.295, -0.84],
+        "radius": 0.052,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.84, 0.345, 0],
+        "radius": 0.022,
+        "segments": 8,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.84, 0.345, 0],
+        "radius": 0.022,
+        "segments": 8,
+        "color": "#ffe17d"
+      }
+    ]
+  },
+  {
+    "id": "prop-flower-patch",
+    "name": "蜜蜂奶油花丛",
+    "category": "绿植",
+    "layer": "prop",
+    "footprint": [1, 1],
+    "heightTier": "low",
+    "interactiveType": "bounce",
+    "behavior": "haystack",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "cylinder",
+        "position": [0, 0.04, 0],
+        "radius": 0.38,
+        "height": 0.08,
+        "radialSegments": 20,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.14, 0.14, 0.1],
+        "radius": 0.13,
+        "segments": 12,
+        "color": "#74c057"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.15, 0.15, -0.08],
+        "radius": 0.14,
+        "segments": 12,
+        "color": "#a8d49b"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.12, 0.16],
+        "radius": 0.11,
+        "segments": 12,
+        "color": "#94c47d"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.04, 0.13, -0.15],
+        "radius": 0.11,
+        "segments": 12,
+        "color": "#74c057"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.15, 0.22, 0.12],
+        "radius": 0.014,
+        "height": 0.15,
+        "radialSegments": 8,
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.19, 0.3, 0.12],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.11, 0.3, 0.12],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.15, 0.3, 0.16],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.15, 0.3, 0.08],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.15, 0.32, 0.12],
+        "radius": 0.026,
+        "segments": 8,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.16, 0.23, -0.06],
+        "radius": 0.014,
+        "height": 0.17,
+        "radialSegments": 8,
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.12, 0.32, -0.06],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.2, 0.32, -0.06],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.32, -0.02],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.32, -0.1],
+        "radius": 0.036,
+        "segments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.34, -0.06],
+        "radius": 0.028,
+        "segments": 8,
+        "color": "#f6c166"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.02, 0.19, -0.18],
+        "radius": 0.013,
+        "height": 0.13,
+        "radialSegments": 8,
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.02, 0.27, -0.18],
+        "radius": 0.056,
+        "segments": 10,
+        "color": "#c8b4f2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.02, 0.31, -0.18],
+        "radius": 0.022,
+        "segments": 8,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.14, 0.17, 0.16],
+        "radius": 0.012,
+        "height": 0.11,
+        "radialSegments": 8,
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.14, 0.24, 0.16],
+        "radius": 0.048,
+        "segments": 10,
+        "color": "#ff9c78"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.14, 0.275, 0.16],
+        "radius": 0.02,
+        "segments": 8,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.25, 0.045, -0.14],
+        "radius": 0.014,
+        "height": 0.05,
+        "radialSegments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.25, 0.085, -0.14],
+        "radius": 0.032,
+        "segments": 10,
+        "color": "#e85d75"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.105, -0.125],
+        "radius": 0.01,
+        "segments": 6,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.18, 0.04, -0.2],
+        "radius": 0.011,
+        "height": 0.04,
+        "radialSegments": 8,
+        "color": "#fff8ee"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.18, 0.072, -0.2],
+        "radius": 0.024,
+        "segments": 8,
+        "color": "#e85d75"
+      }
+    ]
+  }
+]

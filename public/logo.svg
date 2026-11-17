@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" fill="none">
+  <defs>
+    <linearGradient id="nvl-badge-bg" x1="12" y1="10" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde597" />
+      <stop offset="100%" stop-color="#f0b449" />
+    </linearGradient>
+    <linearGradient id="nvl-floor" x1="22" y1="45" x2="66" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4e0be" />
+      <stop offset="100%" stop-color="#e3c496" />
+    </linearGradient>
+  </defs>
+
+  <!-- 左侧 2.5D 微缩角落立体徽章 -->
+  <g transform="translate(8, 8)">
+    <rect x="4" y="7" width="72" height="70" rx="20" fill="#322720" />
+    <rect x="4" y="4" width="72" height="70" rx="20" fill="url(#nvl-badge-bg)" stroke="#322720" stroke-width="2.8" />
+
+    <polygon points="16.5,46 40,58.5 40,65.5 16.5,53" fill="#a1714c" stroke="#322720" stroke-width="2.2" stroke-linejoin="round" />
+    <polygon points="40,58.5 63.5,46 63.5,53 40,65.5" fill="#7c5334" stroke="#322720" stroke-width="2.2" stroke-linejoin="round" />
+
+    <polygon points="16.5,46 40,33.5 40,15.5 16.5,28" fill="#415a70" stroke="#322720" stroke-width="2.2" stroke-linejoin="round" />
+    <ellipse cx="28.2" cy="30.5" rx="5.4" ry="6.4" fill="#172c3f" stroke="#8adbf2" stroke-width="1.8" />
+    <circle cx="29.5" cy="29.3" r="1.7" fill="#f09e75" />
+
+    <polygon points="40,33.5 63.5,46 63.5,28 40,15.5" fill="#fff7e8" stroke="#322720" stroke-width="2.2" stroke-linejoin="round" />
+    <polygon points="46.8,23.8 57.5,29.5 57.5,38 46.8,32.3" fill="#8ed3f7" stroke="#9e724d" stroke-width="1.6" stroke-linejoin="round" />
+    <line x1="52.15" y1="26.6" x2="52.15" y2="35.1" stroke="#9e724d" stroke-width="1.3" />
+
+    <polygon points="40,33.5 63.5,46 40,58.5 16.5,46" fill="url(#nvl-floor)" stroke="#322720" stroke-width="2.2" stroke-linejoin="round" />
+    <polygon points="40,40.5 52,46.6 40,52.8 28,46.6" fill="#cde8d8" stroke="#322720" stroke-width="1.5" stroke-linejoin="round" />
+
+    <g stroke="#322720" stroke-width="1.6" stroke-linejoin="round">
+      <polygon points="30.6,39.2 38.2,35.4 41.2,37 33.6,40.8" fill="#e68161" />
+      <polygon points="30.6,39.2 33.6,40.8 33.6,46.8 30.6,45.2" fill="#c7593c" />
+      <polygon points="33.6,42.8 41.2,39 46,41.5 38.4,45.3" fill="#fff5e4" />
+      <polygon points="33.6,42.8 38.4,45.3 38.4,48.8 33.6,46.3" fill="#d96b4b" />
+      <polygon points="38.4,45.3 46,41.5 46,45 38.4,48.8" fill="#b94f34" />
+    </g>
+
+    <g stroke="#322720" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M49 44.2 L54.2 44.2 L53.2 48.4 L50 48.4 Z" fill="#e4b38c" />
+      <circle cx="50.4" cy="42.1" r="2.6" fill="#539e79" />
+      <circle cx="53.2" cy="41.6" r="2.3" fill="#3a7d5c" />
+      <circle cx="51.6" cy="40" r="2.1" fill="#70bd94" />
+    </g>
+
+    <path
+      d="M64.5 9.5 L66.3 14.3 L71.1 16.1 L66.3 17.9 L64.5 22.7 L62.7 17.9 L57.9 16.1 L62.7 14.3 Z"
+      fill="#fffdf5"
+      stroke="#322720"
+      stroke-width="1.7"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- 右侧品牌字体与胶囊标 -->
+  <text
+    x="104"
+    y="47"
+    fill="#2f241d"
+    font-family="'PingFang SC', 'Hiragino Maru Gothic ProN', 'Microsoft YaHei', sans-serif"
+    font-size="31"
+    font-weight="800"
+    letter-spacing="1"
+  >奇遇角落</text>
+
+  <rect x="104" y="57" width="118" height="22" rx="11" fill="#2d5a44" stroke="#322720" stroke-width="1.8" />
+  <text
+    x="163"
+    y="72"
+    text-anchor="middle"
+    fill="#fffcf5"
+    font-family="'Avenir Next', 'Segoe UI', sans-serif"
+    font-size="11"
+    font-weight="800"
+    letter-spacing="2.4"
+  >NOOKVERSE</text>
+
+  <rect x="230" y="57" width="112" height="22" rx="11" fill="#fde2d8" stroke="#322720" stroke-width="1.8" />
+  <text
+    x="286"
+    y="72"
+    text-anchor="middle"
+    fill="#9c2818"
+    font-family="'PingFang SC', 'Microsoft YaHei', sans-serif"
+    font-size="10.5"
+    font-weight="700"
+  >3D 微缩沙盘</text>
+</svg>

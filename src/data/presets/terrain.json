@@ -1,0 +1,216 @@
+[
+  {
+    "id": "terrain-grass",
+    "name": "草皮方块",
+    "category": "地形",
+    "layer": "terrain",
+    "footprint": [1, 1],
+    "heightTier": "terrain",
+    "terrainKind": "grass",
+    "connectGroup": "terrain_grass",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.2, 0],
+        "size": [0.92, 0.4, 0.92],
+        "radius": 0.06,
+        "color": "#8f6d4c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.43, 0],
+        "size": [0.95, 0.11, 0.95],
+        "radius": 0.048,
+        "color": "#8dba6c"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [-0.22, 0.465, 0.22],
+        "size": [0.22, 0.05, 0.18],
+        "radius": 0.022,
+        "color": "#a2cf7f"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0.24, 0.46, -0.18],
+        "size": [0.18, 0.045, 0.22],
+        "radius": 0.02,
+        "color": "#7eab60"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.26, 0.468, -0.22],
+        "radius": 0.028,
+        "segments": 12,
+        "color": "#fff8e8"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.2, 0.468, -0.25],
+        "radius": 0.026,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.24, 0.468, 0.24],
+        "radius": 0.028,
+        "segments": 12,
+        "color": "#ffe17d"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.18, 0.22, 0.44],
+        "radius": 0.048,
+        "segments": 10,
+        "color": "#b49777"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.16, 0.44],
+        "radius": 0.038,
+        "segments": 10,
+        "color": "#a28263"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.08, 0.475, 0.3],
+        "radius": 0.032,
+        "height": 0.05,
+        "radialSegments": 10,
+        "color": "#74a35c"
+      }
+    ]
+  },
+  {
+    "id": "terrain-water",
+    "name": "浅水方块",
+    "category": "地形",
+    "layer": "terrain",
+    "footprint": [1, 1],
+    "heightTier": "terrain",
+    "terrainKind": "water",
+    "connectGroup": "terrain_water",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.2, 0],
+        "size": [0.92, 0.4, 0.92],
+        "radius": 0.06,
+        "color": "#5d92a8"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.43, 0],
+        "size": [0.94, 0.11, 0.94],
+        "radius": 0.048,
+        "color": "#84cedb"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.18, 0.486, 0.17],
+        "radius": 0.12,
+        "height": 0.018,
+        "radialSegments": 28,
+        "color": "#93c978"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.18, 0.474, 0.17],
+        "radius": 0.024,
+        "segments": 10,
+        "color": "#f6a6b2"
+      },
+      {
+        "kind": "torus",
+        "position": [0.2, 0.482, -0.18],
+        "radius": 0.12,
+        "tube": 0.014,
+        "rotation": [90, 0, 0],
+        "color": "#d5f8fa"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.22, 0.18, 0.44],
+        "radius": 0.042,
+        "segments": 10,
+        "color": "#89b7c9"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.2, 0.25, -0.44],
+        "radius": 0.036,
+        "segments": 10,
+        "color": "#9ac7d8"
+      }
+    ]
+  },
+  {
+    "id": "terrain-soil",
+    "name": "沙土方块",
+    "category": "地形",
+    "layer": "terrain",
+    "footprint": [1, 1],
+    "heightTier": "terrain",
+    "terrainKind": "soil",
+    "connectGroup": "terrain_soil",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.2, 0],
+        "size": [0.92, 0.4, 0.92],
+        "radius": 0.06,
+        "color": "#aa7c55"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.43, 0],
+        "size": [0.94, 0.11, 0.94],
+        "radius": 0.048,
+        "color": "#d9ad79"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.25, 0.452, -0.2],
+        "radius": 0.042,
+        "segments": 12,
+        "color": "#e6c391"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.2, 0.45, 0.24],
+        "radius": 0.048,
+        "segments": 10,
+        "color": "#9a6f4b"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.45, -0.18],
+        "radius": 0.04,
+        "segments": 10,
+        "color": "#ccb7a1"
+      },
+      {
+        "kind": "torus",
+        "position": [-0.08, 0.475, 0.08],
+        "radius": 0.11,
+        "tube": 0.014,
+        "rotation": [90, 0, 0],
+        "color": "#c59666"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.14, 0.22, 0.44],
+        "radius": 0.045,
+        "segments": 10,
+        "color": "#c9a583"
+      }
+    ]
+  }
+]
