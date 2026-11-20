@@ -40,7 +40,72 @@ export interface EnvironmentStageProps {
 
 const HALF_GRID = GRID_SIZE / 2;
 const SHADOW_MAP_SIZE =
-  typeof window !== "undefined" && window.innerWidth < 768 ? 1024 : 1536;
+  typeof window !== "undefined" && window.innerWidth < 768 ? 1024 : 2048;
+
+const SKY_DOME_VERTEX = `
+varying vec3 vWorldPos;
+void main() {
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vWorldPos = wp.xyz;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+const SKY_DOME_FRAGMENT = `
+uniform vec3 uTopColor;
+uniform vec3 uMidColor;
+uniform vec3 uBottomColor;
+varying vec3 vWorldPos;
+void main() {
+  float h = clamp(normalize(vWorldPos).y * 0.5 + 0.5, 0.0, 1.0);
+  vec3 col = mix(uBottomColor, uMidColor, smoothstep(0.32, 0.54, h));
+  col = mix(col, uTopColor, smoothstep(0.52, 0.90, h));
+  gl_FragColor = vec4(col, 1.0);
+  #include <colorspace_fragment>
+}
+`;
+
+const GradientSkyDome = memo(function GradientSkyDome({
+  topColor,
+  horizonColor,
+  bottomColor,
+}: {
+  topColor: string;
+  horizonColor: string;
+  bottomColor: string;
+}) {
+  const skyGeo = useMemo(() => getSmoothSphereGeometry(76, 32, 20), []);
+  const skyMat = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: {
+          uTopColor: { value: new THREE.Color(topColor) },
+          uMidColor: { value: new THREE.Color(horizonColor) },
+          uBottomColor: { value: new THREE.Color(bottomColor) },
+        },
+        vertexShader: SKY_DOME_VERTEX,
+        fragmentShader: SKY_DOME_FRAGMENT,
+      }),
+    [],
+  );
+
+  useLayoutEffect(() => {
+    skyMat.uniforms.uTopColor.value.set(topColor);
+    skyMat.uniforms.uMidColor.value.set(horizonColor);
+    skyMat.uniforms.uBottomColor.value.set(bottomColor);
+  }, [skyMat, topColor, horizonColor, bottomColor]);
+
+  return (
+    <mesh
+      geometry={skyGeo}
+      material={skyMat}
+      renderOrder={-10}
+      raycast={NO_RAYCAST}
+    />
+  );
+});
 
 interface InstanceTransform {
   position: [number, number, number];
@@ -435,7 +500,12 @@ const RoomStage = memo(function RoomStage({ mood }: { mood: StageMood }) {
   return (
     <>
       <color attach="background" args={[palette.bg]} />
-      <fog attach="fog" args={[palette.fog, 26, 56]} />
+      <fog attach="fog" args={[palette.fog, 28, 60]} />
+      <GradientSkyDome
+        topColor={isNight ? palette.skyTop : palette.skyBottom}
+        horizonColor={palette.bg}
+        bottomColor={palette.fog}
+      />
 
       <ambientLight intensity={palette.ambientIntensity} color={palette.ambientColor} />
       <hemisphereLight
@@ -446,7 +516,7 @@ const RoomStage = memo(function RoomStage({ mood }: { mood: StageMood }) {
         intensity={palette.sunIntensity}
         color={palette.sunColor}
         castShadow
-        shadow-radius={2.2}
+        shadow-radius={3.8}
         shadow-mapSize-width={SHADOW_MAP_SIZE}
         shadow-mapSize-height={SHADOW_MAP_SIZE}
         shadow-camera-near={1}
@@ -456,7 +526,7 @@ const RoomStage = memo(function RoomStage({ mood }: { mood: StageMood }) {
         shadow-camera-top={11.5}
         shadow-camera-bottom={-11.5}
         shadow-bias={-0.00035}
-        shadow-normalBias={0.02}
+        shadow-normalBias={0.025}
       />
 
       {/* 左墙奶油壁灯柔和暖光 */}
@@ -1853,7 +1923,7 @@ const StationStage = memo(function StationStage({ mood }: { mood: StageMood }) {
         intensity={palette.sunIntensity}
         color={palette.sunColor}
         castShadow
-        shadow-radius={2.2}
+        shadow-radius={3.8}
         shadow-mapSize-width={SHADOW_MAP_SIZE}
         shadow-mapSize-height={SHADOW_MAP_SIZE}
         shadow-camera-near={1}
@@ -1863,7 +1933,7 @@ const StationStage = memo(function StationStage({ mood }: { mood: StageMood }) {
         shadow-camera-top={11.5}
         shadow-camera-bottom={-11.5}
         shadow-bias={-0.00035}
-        shadow-normalBias={0.02}
+        shadow-normalBias={0.025}
       />
       {/* 地球反照光透射进全景舷窗：随地球时间切色 */}
       <pointLight
@@ -2693,10 +2763,15 @@ const GrasslandStage = memo(function GrasslandStage({
     <>
       <color attach="background" args={[palette.bg]} />
       <fog attach="fog" args={[palette.fog, 30, 68]} />
+      <GradientSkyDome
+        topColor={palette.skyTop}
+        horizonColor={palette.skyBottom}
+        bottomColor={palette.fog}
+      />
       {isNight && (
         <Stars
-          radius={70}
-          depth={22}
+          radius={64}
+          depth={16}
           count={420}
           factor={2.2}
           saturation={0.2}
@@ -2714,7 +2789,7 @@ const GrasslandStage = memo(function GrasslandStage({
         intensity={palette.sunIntensity}
         color={palette.sunColor}
         castShadow
-        shadow-radius={2.3}
+        shadow-radius={3.8}
         shadow-mapSize-width={SHADOW_MAP_SIZE}
         shadow-mapSize-height={SHADOW_MAP_SIZE}
         shadow-camera-near={1}
@@ -2724,7 +2799,7 @@ const GrasslandStage = memo(function GrasslandStage({
         shadow-camera-top={11.5}
         shadow-camera-bottom={-11.5}
         shadow-bias={-0.00035}
-        shadow-normalBias={0.02}
+        shadow-normalBias={0.025}
       />
 
       {/* 路标小提灯夜光补光 */}

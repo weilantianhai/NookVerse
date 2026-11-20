@@ -7,7 +7,8 @@ import {
   type PartSpec,
 } from "@/src/types/scene";
 
-const INK = "#322720";
+const SHADOW_HEX = "#4a3b2e";
+const INK = "rgba(74, 59, 46, 0.36)";
 const COS30 = 0.866;
 const SIN30 = 0.5;
 
@@ -133,11 +134,12 @@ export const PartGlyph = memo(function PartGlyph({
         cy="56"
         rx={spec.footprint[0] === 2 ? 20 : 14}
         ry="5.5"
-        fill={withAlpha(INK, 0.12)}
+        fill={withAlpha(SHADOW_HEX, 0.11)}
       />
 
       {ordered.map(({ key, primitive }) => {
         const [px, py, pz] = primitive.position;
+        const [sx, sy, sz] = primitive.scale ?? [1, 1, 1];
         const base = primitive.color;
         const topColor = shadeColor(base, 0.16);
         const leftColor = shadeColor(base, -0.08);
@@ -150,13 +152,13 @@ export const PartGlyph = memo(function PartGlyph({
               px,
               py,
               pz,
-              w,
-              Math.max(h, 0.03),
-              d,
+              w * sx,
+              Math.max(h * sy, 0.03),
+              d * sz,
               project,
             );
             return (
-              <g key={key} stroke={INK} strokeWidth="1.15" strokeLinejoin="round">
+              <g key={key} stroke={INK} strokeWidth="0.65" strokeLinejoin="round">
                 <polygon points={faces.left} fill={leftColor} />
                 <polygon points={faces.right} fill={rightColor} />
                 <polygon points={faces.top} fill={topColor} />
@@ -165,23 +167,37 @@ export const PartGlyph = memo(function PartGlyph({
           }
 
           case "cylinder": {
-            const rx = Math.max(1.8, primitive.radius * scale * 0.92);
+            const avgR =
+              ((primitive.radiusTop ?? primitive.radius) + primitive.radius) *
+              0.5;
+            const rx = Math.max(
+              1.8,
+              avgR * Math.max(sx, sz) * scale * 0.92,
+            );
+            const topRx = Math.max(
+              1.2,
+              (primitive.radiusTop ?? primitive.radius) *
+                Math.max(sx, sz) *
+                scale *
+                0.92,
+            );
             const ry = Math.max(1.1, rx * 0.52);
-            const hPx = Math.max(1.6, primitive.height * scale);
+            const topRy = Math.max(0.9, topRx * 0.52);
+            const hPx = Math.max(1.6, primitive.height * sy * scale);
             const [cx, cy] = project(px, py, pz);
             const topY = cy - hPx / 2;
             const botY = cy + hPx / 2;
             return (
-              <g key={key} stroke={INK} strokeWidth="1.15" strokeLinejoin="round">
+              <g key={key} stroke={INK} strokeWidth="0.65" strokeLinejoin="round">
                 <path
-                  d={`M ${(cx - rx).toFixed(1)} ${topY.toFixed(1)} L ${(cx - rx).toFixed(1)} ${botY.toFixed(1)} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 0 ${(cx + rx).toFixed(1)} ${botY.toFixed(1)} L ${(cx + rx).toFixed(1)} ${topY.toFixed(1)} Z`}
+                  d={`M ${(cx - topRx).toFixed(1)} ${topY.toFixed(1)} L ${(cx - rx).toFixed(1)} ${botY.toFixed(1)} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 0 ${(cx + rx).toFixed(1)} ${botY.toFixed(1)} L ${(cx + topRx).toFixed(1)} ${topY.toFixed(1)} Z`}
                   fill={leftColor}
                 />
                 <ellipse
                   cx={cx}
                   cy={topY}
-                  rx={rx}
-                  ry={ry}
+                  rx={topRx}
+                  ry={topRy}
                   fill={topColor}
                 />
               </g>
@@ -189,22 +205,25 @@ export const PartGlyph = memo(function PartGlyph({
           }
 
           case "sphere": {
-            const r = Math.max(2.2, primitive.radius * scale * 0.95);
+            const rx = Math.max(2.0, primitive.radius * Math.max(sx, sz) * scale * 0.95);
+            const ry = Math.max(2.0, primitive.radius * sy * scale * 0.95);
             const [cx, cy] = project(px, py, pz);
             return (
               <g key={key}>
-                <circle
+                <ellipse
                   cx={cx}
                   cy={cy}
-                  r={r}
+                  rx={rx}
+                  ry={ry}
                   fill={base}
                   stroke={INK}
-                  strokeWidth="1.15"
+                  strokeWidth="0.65"
                 />
-                <circle
-                  cx={cx - r * 0.28}
-                  cy={cy - r * 0.28}
-                  r={Math.max(0.8, r * 0.26)}
+                <ellipse
+                  cx={cx - rx * 0.25}
+                  cy={cy - ry * 0.25}
+                  rx={Math.max(0.8, rx * 0.28)}
+                  ry={Math.max(0.8, ry * 0.28)}
                   fill={topColor}
                 />
               </g>
@@ -212,8 +231,8 @@ export const PartGlyph = memo(function PartGlyph({
           }
 
           case "torus": {
-            const r = Math.max(2.5, primitive.radius * scale * 0.9);
-            const tubeW = Math.max(1.4, primitive.tube * scale * 1.6);
+            const r = Math.max(2.5, primitive.radius * Math.max(sx, sz) * scale * 0.9);
+            const tubeW = Math.max(1.4, primitive.tube * sy * scale * 1.6);
             const [cx, cy] = project(px, py, pz);
             const isFlat =
               Math.abs(primitive.rotation?.[0] ?? 0) > 45;
@@ -226,7 +245,7 @@ export const PartGlyph = memo(function PartGlyph({
                   ry={isFlat ? r * 0.56 : r}
                   fill="none"
                   stroke={INK}
-                  strokeWidth={tubeW + 1.8}
+                  strokeWidth={tubeW + 1.1}
                 />
                 <ellipse
                   cx={cx}
@@ -242,8 +261,11 @@ export const PartGlyph = memo(function PartGlyph({
           }
 
           case "capsule": {
-            const r = Math.max(2, primitive.radius * scale * 0.9);
-            const totalH = Math.max(r * 2, (primitive.length + primitive.radius * 2) * scale);
+            const r = Math.max(2, primitive.radius * Math.max(sx, sz) * scale * 0.9);
+            const totalH = Math.max(
+              r * 2,
+              (primitive.length + primitive.radius * 2) * sy * scale,
+            );
             const [cx, cy] = project(px, py, pz);
             return (
               <rect
@@ -255,7 +277,7 @@ export const PartGlyph = memo(function PartGlyph({
                 rx={r}
                 fill={base}
                 stroke={INK}
-                strokeWidth="1.15"
+                strokeWidth="0.65"
               />
             );
           }

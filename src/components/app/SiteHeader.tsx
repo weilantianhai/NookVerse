@@ -36,8 +36,8 @@ export function SessionModeBadge({
     >
       <span
         className={cn(
-          "size-2 shrink-0 rounded-full border border-[#322720]",
-          local ? "bg-[#f4be54]" : "bg-[#3f8d65]",
+          "size-2 shrink-0 rounded-full",
+          local ? "bg-[#e8a735]" : "bg-[#3f8d65]",
         )}
         aria-hidden="true"
       />

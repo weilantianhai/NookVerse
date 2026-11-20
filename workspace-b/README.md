@@ -6,9 +6,10 @@
 
 ## 1. 给 AI 助手的开局必读顺序
 
-1. [docs/ARCHITECTURE_AND_API.md](file:///d:/program/developHsienXinning/docs/ARCHITECTURE_AND_API.md) — 见「第 5 节：指南 B（新增场景舞台）与指南 C（新增 3D 建模）」
-2. [docs/VISUAL_HANDOFF.md](file:///d:/program/developHsienXinning/docs/VISUAL_HANDOFF.md) — 尺寸上限、阴影、材质与不可侵占建造区硬规则
-3. 重点参考源码：
+1. [docs/MODELING_GUIDE_FOR_AI.md](file:///d:/program/developHsienXinning/docs/MODELING_GUIDE_FOR_AI.md) — **3D 建模专项实战手册**（`PartSpec Pro` 图元/材质、2.5D 造型避坑清单、SOP 与任务指令模板）
+2. [docs/ARCHITECTURE_AND_API.md](file:///d:/program/developHsienXinning/docs/ARCHITECTURE_AND_API.md) — 见「第 5 节：指南 B（新增场景舞台）与指南 C（新增 3D 建模）」
+3. [docs/VISUAL_HANDOFF.md](file:///d:/program/developHsienXinning/docs/VISUAL_HANDOFF.md) — 尺寸上限、阴影、材质与不可侵占建造区硬规则
+4. 重点参考源码：
    - [src/types/scene.ts](file:///d:/program/developHsienXinning/src/types/scene.ts)（`PartSpec`、`PartPrimitive`、`HEIGHT_TIER_MAX`、`computePartBounds`）
    - [src/components/scene/EnvironmentStage.tsx](file:///d:/program/developHsienXinning/src/components/scene/EnvironmentStage.tsx)（舞台底座与背景天体）
    - [src/components/scene/toonMaterials.tsx](file:///d:/program/developHsienXinning/src/components/scene/toonMaterials.tsx)（程序化纹理与卡通调色板）
@@ -25,7 +26,7 @@
 - **建造区禁区**：中心 `12 × 12`（`[-6, 6]`、`y = 0`）为可建造网格，舞台外围装饰不可侵入该区域，且必须带 `raycast={NO_RAYCAST}`。
 - **高度上限 (`heightTier`)**：`flat <= 0.06`、`terrain <= 0.5`、`low <= 0.5`、`medium <= 1.0`、`high <= 1.8`。
 - **支撑面 (`surfaces`)**：视觉桌面高度须与 `surfaces[].y` 一致，放置区不要被装饰几何遮挡。
-- **性能**：单个部件图元数建议控制在 `<= 35` 个；优先复用 `geometryCache.ts` 与 `toonMaterials.tsx`。
+- **性能与精工预算**：校验上限为 `<= 48` 个图元，精选模型推荐 `28–45` 个图元，合理结合 `scale`、`cylinder.radiusTop` 与 `material` 微纹理；优先复用 `geometryCache.ts` 与 `toonMaterials.tsx`。
 - **合入后必跑验证**：
   ```bash
   npm run validate:presets

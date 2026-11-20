@@ -6,26 +6,17 @@ import { HandheldOrientationGate } from "@/src/components/app/HandheldOrientatio
 import { Toaster } from "@/components/ui/sonner";
 import { Link, useRoute } from "@/src/lib/router";
 
-const LobbyPage = lazy(() =>
-  import("@/src/pages/LobbyPage").then((m) => ({ default: m.LobbyPage })),
-);
 const EditorPage = lazy(() =>
   import("@/src/pages/EditorPage").then((m) => ({ default: m.EditorPage })),
-);
-const ViewerPage = lazy(() =>
-  import("@/src/pages/ViewerPage").then((m) => ({ default: m.ViewerPage })),
 );
 
 function RouteFallback() {
   return (
-    <div className="studio-bg flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
-        <div className="toy-panel inline-flex items-center gap-2.5 rounded-2xl bg-[#fffcf4] px-5 py-3 text-sm font-bold text-[#322720]">
-          <SparklesIcon className="size-4 animate-spin text-[#d96b4b]" />
-          <span>正在铺开微缩积木舞台…</span>
-        </div>
-      </main>
+    <div className="flex h-dvh w-screen items-center justify-center bg-[#f2e6d3]">
+      <div className="game-panel-cream inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-sm font-bold text-[#36312a]">
+        <SparklesIcon className="size-4 animate-spin text-[#86b963]" />
+        <span>正在进入奇遇角落…</span>
+      </div>
     </div>
   );
 }
@@ -60,11 +51,10 @@ function AppRoutes() {
   const route = useRoute();
   switch (route.name) {
     case "lobby":
-      return <LobbyPage />;
     case "editor":
       return <EditorPage />;
     case "scene":
-      return <ViewerPage sceneId={route.sceneId} />;
+      return <EditorPage initialVisitSceneId={route.sceneId} />;
     default:
       return <NotFoundPage />;
   }

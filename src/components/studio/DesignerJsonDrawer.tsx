@@ -107,23 +107,23 @@ export function DesignerJsonDrawer({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="flex w-full flex-col gap-0 border-l-2 border-[#322720] bg-[#fffcf4] p-0 sm:max-w-xl">
-        <SheetHeader className="border-b-2 border-[#322720]/15 px-5 py-5">
-          <span className="toy-badge inline-flex w-fit items-center gap-1.5 rounded-full bg-[#efe5d4] px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-[#5f5043]">
+      <SheetContent className="flex w-full flex-col gap-0 border-l border-[#463b31]/12 bg-[#f7f3e4] p-0 sm:max-w-xl">
+        <SheetHeader className="border-b border-[#463b31]/10 bg-[#fbf8ee] px-5 py-5">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#ebe5d3] px-2.5 py-0.5 text-[9px] font-bold tracking-wider text-[#6b5e50]">
             DESIGNER BLUEPRINT · SHIFT + D
           </span>
-          <SheetTitle className="font-display mt-2 text-2xl text-[#2f241d]">
+          <SheetTitle className="font-display mt-2 text-2xl text-[#36312a]">
             PartSpec 蓝图检视
           </SheetTitle>
-          <SheetDescription className="text-xs leading-5 text-[#78695a]">
-            粘贴或测试参数化部件 JSON，校验占位边界并在三渲二转台上实时预览。
+          <SheetDescription className="text-xs leading-5 text-[#867969]">
+            粘贴或测试参数化部件 JSON，校验占位边界并在 2.5D 转台上实时预览。
           </SheetDescription>
         </SheetHeader>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 scrollbar-thin">
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#2f241d]">JSON 数据</span>
+              <span className="text-xs font-bold text-[#36312a]">JSON 数据</span>
               <button
                 type="button"
                 onClick={loadExample}
@@ -143,12 +143,12 @@ export function DesignerJsonDrawer({
               rows={9}
               spellCheck={false}
               placeholder='{"name":"...","layer":"furniture","footprint":[1,1],...}'
-              className="min-h-44 resize-y rounded-2xl border-2 border-[#322720]/30 bg-[#fffaf0] font-mono text-[11px] leading-5"
+              className="min-h-44 resize-y rounded-2xl border border-[#463b31]/18 bg-[#fbf8ee] font-mono text-[11px] leading-5"
             />
             <button
               type="button"
               onClick={() => parse(raw)}
-              className="toy-btn mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#f4be54] text-xs font-bold text-[#322720] hover:bg-[#f7c86b]"
+              className="game-btn-active mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-full text-xs font-bold"
             >
               <PlayIcon className="size-3.5" />
               校验并预览
@@ -156,7 +156,7 @@ export function DesignerJsonDrawer({
           </div>
 
           {issues.length > 0 && (
-            <div className="rounded-2xl border-2 border-[#d04e38] bg-[#fde2d8] px-3.5 py-3">
+            <div className="rounded-2xl bg-[#fde2d8] px-3.5 py-3">
               <p className="text-xs font-bold text-[#9c2818]">
                 未通过边界校验（{issues.length}）
               </p>
@@ -168,13 +168,13 @@ export function DesignerJsonDrawer({
             </div>
           )}
 
-          <div className="overflow-hidden rounded-2xl border-2 border-[#322720] bg-[#f7efe1]">
+          <div className="overflow-hidden rounded-2xl border border-[#463b31]/10 bg-[#fbf8ee] shadow-xs">
             {spec ? (
               <PartPreview spec={spec} className="h-64 w-full" />
             ) : (
-              <div className="flex h-40 flex-col items-center justify-center gap-2 text-[#78695a]">
+              <div className="flex h-40 flex-col items-center justify-center gap-2 text-[#867969]">
                 <BracesIcon className="size-6" />
-                <p className="text-xs font-medium">校验通过后将显示三渲二模型</p>
+                <p className="text-xs font-medium">校验通过后将显示 2.5D 模型</p>
               </div>
             )}
           </div>
@@ -183,8 +183,8 @@ export function DesignerJsonDrawer({
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#2f241d]">{spec.name}</p>
-                  <p className="text-[10px] font-medium text-[#78695a]">
+                  <p className="text-xs font-bold text-[#36312a]">{spec.name}</p>
+                  <p className="text-[10px] font-medium text-[#867969]">
                     {spec.layer} · {spec.footprint.join("×")} ·{" "}
                     {spec.primitives.length} primitives
                   </p>
@@ -192,7 +192,7 @@ export function DesignerJsonDrawer({
                 <button
                   type="button"
                   onClick={copy}
-                  className="toy-btn inline-flex h-8 items-center gap-1.5 rounded-xl bg-[#fffcf4] px-3 text-xs font-bold text-[#322720]"
+                  className="game-btn-cream inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-bold"
                 >
                   {copied ? (
                     <ClipboardCheckIcon className="size-3.5 text-[#2d5a44]" />
@@ -202,7 +202,7 @@ export function DesignerJsonDrawer({
                   {copied ? "已复制" : "复制 JSON"}
                 </button>
               </div>
-              <pre className="max-h-64 overflow-auto rounded-2xl border-2 border-[#322720] bg-[#2a221c] p-3 text-[10px] leading-4 text-[#f5ebd9]">
+              <pre className="max-h-64 overflow-auto rounded-2xl bg-[#36312a] p-3 text-[10px] leading-4 text-[#f5ebd9]">
                 {formatted}
               </pre>
             </div>

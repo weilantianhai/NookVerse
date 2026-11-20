@@ -415,67 +415,10 @@ export function application({
       return json({ ok: true, mode });
     }
 
-    if (path === "/api/debug/scenes" && request.method === "GET") {
-      const database = dbRequired();
-      const out = {};
-      try {
-        const result = await database
-          .from("scenes")
-          .select("*")
-          .eq("visibility", "public")
-          .order("updated_at", { ascending: false })
-          .limit(60);
-        out.scenes = {
-          error: result?.error?.code ?? null,
-          count: Array.isArray(result?.data) ? result.data.length : null,
-        };
-      } catch (error) {
-        out.scenes = { throw: error?.code ?? error?.name ?? "unknown" };
-      }
-      try {
-        const result = await database
-          .from("scene_likes")
-          .select("scene_id,user_id")
-          .limit(100);
-        out.likes = {
-          error: result?.error?.code ?? null,
-          count: Array.isArray(result?.data) ? result.data.length : null,
-        };
-      } catch (error) {
-        out.likes = { throw: error?.code ?? error?.name ?? "unknown" };
-      }
-      try {
-        const result = await database
-          .from("scene_favorites")
-          .select("scene_id,user_id")
-          .limit(100);
-        out.favorites = {
-          error: result?.error?.code ?? null,
-          count: Array.isArray(result?.data) ? result.data.length : null,
-        };
-      } catch (error) {
-        out.favorites = { throw: error?.code ?? error?.name ?? "unknown" };
-      }
-      return json({ ok: true, mode, out });
-    }
-
     if (path === "/api/scenes") {
       if (request.method === "GET") {
-        try {
-          const scenes = await listScenes(url, user);
-          return json({ ok: true, mode, scenes });
-        } catch (error) {
-          return json(
-            {
-              ok: false,
-              error: "list_debug",
-              name: error?.name ?? "unknown",
-              code: error?.code ?? "",
-              message: String(error?.message ?? "").slice(0, 200),
-            },
-            500,
-          );
-        }
+        const scenes = await listScenes(url, user);
+        return json({ ok: true, mode, scenes });
       }
       if (request.method !== "POST") {
         return json({ ok: false, error: "method_not_allowed" }, 405, {

@@ -21,6 +21,8 @@ export interface ToyOutlineProps {
   transparent?: boolean;
   angle?: number;
   renderOrder?: number;
+  /** Option A（无粗黑描边 2.5D 风格）下，仅半透明幽灵预览或显式 force 时渲染描边 */
+  force?: boolean;
 }
 
 /** 仅在画布尺寸或 DPR 变化时更新描边 uResolution，卸载时回收当前 gl 的描边材质 */
@@ -103,10 +105,10 @@ const ParentBoundOutline = memo(function ParentBoundOutline({
 });
 
 /**
- * 轻量零泄漏三渲二描边组件：
- * 复用全画布共享 ShaderMaterial 与缓存几何体，替代 @react-three/drei Outlines。
+ * 轻量零泄漏 2.5D 描边组件：
+ * Option A 下默认关闭实心模型黑边，仅对半透明幽灵预览或显式 force 的节点启用描边。
  */
-export const ToyOutline = memo(function ToyOutline({
+const ToyOutlineInner = memo(function ToyOutlineInner({
   geometry,
   color = TOY_OUTLINE_COLOR,
   thickness = 2.4,
@@ -114,7 +116,7 @@ export const ToyOutline = memo(function ToyOutline({
   transparent = false,
   angle = 0,
   renderOrder = 0,
-}: ToyOutlineProps) {
+}: Omit<ToyOutlineProps, "force">) {
   const gl = useThree((state) => state.gl);
   const material = useMemo(
     () =>
@@ -143,6 +145,24 @@ export const ToyOutline = memo(function ToyOutline({
       material={material}
       angle={angle}
       renderOrder={renderOrder}
+    />
+  );
+});
+
+export const ToyOutline = memo(function ToyOutline({
+  force = false,
+  transparent = false,
+  opacity = 1,
+  ...rest
+}: ToyOutlineProps) {
+  const shouldRender = Boolean(force || transparent || opacity < 0.99);
+  if (!shouldRender) return null;
+
+  return (
+    <ToyOutlineInner
+      {...rest}
+      transparent={transparent}
+      opacity={opacity}
     />
   );
 });

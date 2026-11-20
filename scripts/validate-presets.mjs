@@ -21,6 +21,7 @@ const FOOTPRINTS = new Set(["1,1", "2,1", "2,2"]);
 const LAYERS = new Set(["terrain", "rug", "furniture", "prop"]);
 const TIERS = new Set(Object.keys(HEIGHT_TIER_MAX));
 const KINDS = new Set(["roundedBox", "cylinder", "sphere", "torus", "capsule"]);
+const MATERIALS = new Set(["matte", "wood", "fabric", "ceramic", "foliage", "water", "stone"]);
 const MOUNTS = new Set(["floor", "wall"]);
 const ENVS = new Set(["room", "station", "grassland"]);
 const TERRAIN_KINDS = new Set(["grass", "water", "soil"]);
@@ -56,26 +57,44 @@ function eulerXYZMatrix(deg) {
 }
 
 function halfExtents(primitive) {
+  const scale = Array.isArray(primitive.scale) ? primitive.scale : [1, 1, 1];
+  const [sx, sy, sz] = scale;
+  let baseHalf;
   switch (primitive.kind) {
     case "roundedBox":
-      return primitive.size.map((v) => v / 2);
-    case "cylinder":
-      return [primitive.radius, primitive.height / 2, primitive.radius];
+      baseHalf = primitive.size.map((v) => v / 2);
+      break;
+    case "cylinder": {
+      const maxR = Math.max(
+        primitive.radius,
+        isFiniteNumber(primitive.radiusTop) ? primitive.radiusTop : primitive.radius,
+      );
+      baseHalf = [maxR, primitive.height / 2, maxR];
+      break;
+    }
     case "sphere":
-      return [primitive.radius, primitive.radius, primitive.radius];
+      baseHalf = [primitive.radius, primitive.radius, primitive.radius];
+      break;
     case "torus": {
       const outer = primitive.radius + primitive.tube;
-      return [outer, outer, primitive.tube];
+      baseHalf = [outer, outer, primitive.tube];
+      break;
     }
     case "capsule":
-      return [
+      baseHalf = [
         primitive.radius,
         primitive.length / 2 + primitive.radius,
         primitive.radius,
       ];
+      break;
     default:
       return null;
   }
+  return [
+    baseHalf[0] * Math.abs(sx),
+    baseHalf[1] * Math.abs(sy),
+    baseHalf[2] * Math.abs(sz),
+  ];
 }
 
 function primitiveBounds(primitive) {
@@ -113,6 +132,15 @@ function validatePrimitive(primitive, at, fail) {
   if (primitive.rotation !== undefined && !isVec3(primitive.rotation)) {
     fail(`${at}.rotation`, "必须是三个有限数字");
   }
+  if (
+    primitive.scale !== undefined &&
+    (!isVec3(primitive.scale) || primitive.scale.some((v) => v < 0.05 || v > 6))
+  ) {
+    fail(`${at}.scale`, "必须是三个 [0.05, 6] 的数字");
+  }
+  if (primitive.material !== undefined && !MATERIALS.has(primitive.material)) {
+    fail(`${at}.material`, `不支持的材质 ${String(primitive.material)}`);
+  }
   if (typeof primitive.color !== "string" || !HEX.test(primitive.color)) {
     fail(`${at}.color`, "必须是 #RRGGBB");
   }
@@ -127,6 +155,12 @@ function validatePrimitive(primitive, at, fail) {
   }
   if (primitive.kind === "cylinder") {
     positive("radius", primitive.radius);
+    if (
+      primitive.radiusTop !== undefined &&
+      (!isFiniteNumber(primitive.radiusTop) || primitive.radiusTop < 0)
+    ) {
+      fail(`${at}.radiusTop`, "必须为非负数");
+    }
     positive("height", primitive.height);
   }
   if (primitive.kind === "sphere") positive("radius", primitive.radius);

@@ -1226,206 +1226,795 @@
     "primitives": [
       {
         "kind": "cylinder",
-        "position": [0, 0.04, 0],
-        "radius": 0.38,
-        "height": 0.08,
-        "radialSegments": 20,
-        "color": "#8dba6c"
+        "position": [0, 0.019, 0],
+        "radius": 0.26,
+        "radiusTop": 0.19,
+        "height": 0.034,
+        "radialSegments": 18,
+        "material": "stone",
+        "color": "#7b634b"
       },
       {
         "kind": "sphere",
-        "position": [-0.14, 0.14, 0.1],
-        "radius": 0.13,
-        "segments": 12,
-        "color": "#74c057"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.15, 0.15, -0.08],
-        "radius": 0.14,
-        "segments": 12,
-        "color": "#a8d49b"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.06, 0.12, 0.16],
-        "radius": 0.11,
-        "segments": 12,
-        "color": "#94c47d"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.04, 0.13, -0.15],
-        "radius": 0.11,
-        "segments": 12,
-        "color": "#74c057"
-      },
-      {
-        "kind": "cylinder",
-        "position": [-0.15, 0.22, 0.12],
-        "radius": 0.014,
-        "height": 0.15,
-        "radialSegments": 8,
-        "color": "#5f9347"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.19, 0.3, 0.12],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#f6a6b2"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.11, 0.3, 0.12],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#f6a6b2"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.15, 0.3, 0.16],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#f6a6b2"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.15, 0.3, 0.08],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#f6a6b2"
-      },
-      {
-        "kind": "sphere",
-        "position": [-0.15, 0.32, 0.12],
-        "radius": 0.026,
-        "segments": 8,
-        "color": "#ffe17d"
-      },
-      {
-        "kind": "cylinder",
-        "position": [0.16, 0.23, -0.06],
-        "radius": 0.014,
-        "height": 0.17,
-        "radialSegments": 8,
-        "color": "#5f9347"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.12, 0.32, -0.06],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#fff8ee"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.2, 0.32, -0.06],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#fff8ee"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.16, 0.32, -0.02],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#fff8ee"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.16, 0.32, -0.1],
-        "radius": 0.036,
-        "segments": 8,
-        "color": "#fff8ee"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.16, 0.34, -0.06],
-        "radius": 0.028,
-        "segments": 8,
-        "color": "#f6c166"
-      },
-      {
-        "kind": "cylinder",
-        "position": [0.02, 0.19, -0.18],
-        "radius": 0.013,
-        "height": 0.13,
-        "radialSegments": 8,
-        "color": "#5f9347"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.02, 0.27, -0.18],
-        "radius": 0.056,
+        "position": [0.24, 0.023, 0.2],
+        "radius": 0.04,
+        "scale": [1.25, 0.55, 0.95],
+        "rotation": [0, 30, 0],
         "segments": 10,
-        "color": "#c8b4f2"
+        "material": "stone",
+        "color": "#cbbda9"
       },
       {
         "kind": "sphere",
-        "position": [0.02, 0.31, -0.18],
+        "position": [0.295, 0.018, 0.13],
+        "radius": 0.028,
+        "scale": [1.15, 0.55, 0.9],
+        "rotation": [0, -18, 0],
+        "segments": 8,
+        "material": "stone",
+        "color": "#b3a592"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.01, 0.02, 0.285],
+        "radius": 0.036,
+        "scale": [1.22, 0.52, 0.88],
+        "rotation": [0, 12, 0],
+        "segments": 8,
+        "material": "stone",
+        "color": "#d4c8b6"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.09, 0.056, 0.06],
+        "radius": 0.11,
+        "scale": [1.2, 0.46, 1.15],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#4f8b3f"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.13, 0.065, -0.05],
+        "radius": 0.125,
+        "scale": [1.18, 0.5, 1.14],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#5e9949"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.11, 0.055, 0.12],
+        "radius": 0.11,
+        "scale": [1.18, 0.48, 1.1],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#5e9949"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.08, 0.058, -0.12],
+        "radius": 0.115,
+        "scale": [1.16, 0.48, 1.12],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#548e42"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.11, 0.092, 0.09],
+        "radius": 0.088,
+        "scale": [1.14, 0.52, 1.06],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#77b658"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.14, 0.102, -0.06],
+        "radius": 0.102,
+        "scale": [1.12, 0.55, 1.08],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#86c464"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.13, 0.09, 0.14],
+        "radius": 0.086,
+        "scale": [1.12, 0.52, 1.04],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#86c464"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.02, 0.112, 0],
+        "radius": 0.098,
+        "scale": [1.2, 0.5, 1.14],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#9ed573"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.22, 0.078, 0.21],
+        "radius": 0.08,
+        "scale": [1.65, 0.2, 0.65],
+        "rotation": [12, -38, -16],
+        "segments": 10,
+        "material": "foliage",
+        "color": "#9ed573"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.24, 0.078, -0.15],
+        "radius": 0.082,
+        "scale": [1.65, 0.2, 0.65],
+        "rotation": [-10, 35, -16],
+        "segments": 10,
+        "material": "foliage",
+        "color": "#86c464"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.02, 0.078, 0.23],
+        "radius": 0.078,
+        "scale": [1.65, 0.2, 0.65],
+        "rotation": [14, -76, -12],
+        "segments": 10,
+        "material": "foliage",
+        "color": "#b2df86"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.14, 0.195, 0.12],
+        "radius": 0.014,
+        "radiusTop": 0.01,
+        "height": 0.18,
+        "rotation": [7, 0, 7],
+        "radialSegments": 8,
+        "material": "foliage",
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.151, 0.295, 0.131],
+        "radius": 0.031,
+        "scale": [1, 0.68, 1],
+        "segments": 10,
+        "color": "#ffd968"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.108, 0.288, 0.12],
+        "radius": 0.032,
+        "scale": [1.28, 0.34, 0.86],
+        "rotation": [0, 15, 18],
+        "segments": 10,
+        "color": "#f7a4b5"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.149, 0.288, 0.087],
+        "radius": 0.032,
+        "scale": [1.28, 0.34, 0.86],
+        "rotation": [0, 87, 18],
+        "segments": 10,
+        "color": "#f7a4b5"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.192, 0.288, 0.115],
+        "radius": 0.032,
+        "scale": [1.28, 0.34, 0.86],
+        "rotation": [0, 159, 18],
+        "segments": 10,
+        "color": "#f7a4b5"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.179, 0.288, 0.165],
+        "radius": 0.032,
+        "scale": [1.28, 0.34, 0.86],
+        "rotation": [0, 231, 18],
+        "segments": 10,
+        "color": "#f7a4b5"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.127, 0.288, 0.168],
+        "radius": 0.032,
+        "scale": [1.28, 0.34, 0.86],
+        "rotation": [0, 303, 18],
+        "segments": 10,
+        "color": "#f7a4b5"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.15, 0.255, -0.06],
+        "radius": 0.015,
+        "radiusTop": 0.01,
+        "height": 0.24,
+        "rotation": [-3, 0, -4],
+        "radialSegments": 8,
+        "material": "foliage",
+        "color": "#5f9347"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.158, 0.382, -0.066],
+        "radius": 0.034,
+        "scale": [1, 0.72, 1],
+        "segments": 10,
+        "color": "#f5bc54"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.205, 0.375, -0.058],
+        "radius": 0.035,
+        "scale": [1.32, 0.34, 0.86],
+        "rotation": [0, -10, 16],
+        "segments": 10,
+        "color": "#fffaf0"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.181, 0.375, -0.108],
+        "radius": 0.035,
+        "scale": [1.32, 0.34, 0.86],
+        "rotation": [0, 62, 16],
+        "segments": 10,
+        "color": "#fffaf0"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.125, 0.375, -0.101],
+        "radius": 0.035,
+        "scale": [1.32, 0.34, 0.86],
+        "rotation": [0, 134, 16],
+        "segments": 10,
+        "color": "#fffaf0"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.115, 0.375, -0.045],
+        "radius": 0.035,
+        "scale": [1.32, 0.34, 0.86],
+        "rotation": [0, 206, 16],
+        "segments": 10,
+        "color": "#fffaf0"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.165, 0.375, -0.018],
+        "radius": 0.035,
+        "scale": [1.32, 0.34, 0.86],
+        "rotation": [0, 278, 16],
+        "segments": 10,
+        "color": "#fffaf0"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.072, 0.2, -0.175],
+        "radius": 0.012,
+        "radiusTop": 0.0085,
+        "height": 0.23,
+        "rotation": [6, 0, -4],
+        "radialSegments": 8,
+        "material": "foliage",
+        "color": "#5f9347"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.062, 0.312, -0.162],
+        "radius": 0.034,
+        "radiusTop": 0.014,
+        "height": 0.026,
+        "rotation": [-28, 15, 18],
+        "radialSegments": 10,
+        "material": "foliage",
+        "color": "#65a24c"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.048, 0.274, -0.142],
+        "radius": 0.056,
+        "radiusTop": 0.022,
+        "height": 0.078,
+        "rotation": [-28, 15, 18],
+        "radialSegments": 14,
+        "color": "#c8b2f5"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.035, 0.236, -0.122],
         "radius": 0.022,
         "segments": 8,
         "color": "#ffe17d"
       },
       {
         "kind": "cylinder",
-        "position": [0.14, 0.17, 0.16],
-        "radius": 0.012,
-        "height": 0.11,
+        "position": [0.145, 0.175, 0.15],
+        "radius": 0.013,
+        "radiusTop": 0.009,
+        "height": 0.16,
+        "rotation": [6, 0, -5],
         "radialSegments": 8,
+        "material": "foliage",
         "color": "#5f9347"
       },
       {
         "kind": "sphere",
-        "position": [0.14, 0.24, 0.16],
-        "radius": 0.048,
+        "position": [0.132, 0.28, 0.178],
+        "radius": 0.046,
+        "scale": [0.8, 1.35, 0.54],
+        "rotation": [16, 38, 14],
         "segments": 10,
-        "color": "#ff9c78"
+        "color": "#ffab85"
       },
       {
         "kind": "sphere",
-        "position": [0.14, 0.275, 0.16],
-        "radius": 0.02,
+        "position": [0.174, 0.282, 0.172],
+        "radius": 0.046,
+        "scale": [0.8, 1.35, 0.54],
+        "rotation": [14, -42, -14],
+        "segments": 10,
+        "color": "#ffbe96"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.15, 0.284, 0.138],
+        "radius": 0.046,
+        "scale": [0.8, 1.35, 0.54],
+        "rotation": [-18, 0, 2],
+        "segments": 10,
+        "color": "#ff9e78"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.152, 0.296, 0.162],
+        "radius": 0.025,
         "segments": 8,
-        "color": "#ffe17d"
+        "color": "#ffe48a"
       },
       {
         "kind": "cylinder",
-        "position": [-0.25, 0.045, -0.14],
-        "radius": 0.014,
-        "height": 0.05,
-        "radialSegments": 8,
-        "color": "#fff8ee"
+        "position": [-0.26, 0.042, -0.04],
+        "radius": 0.019,
+        "radiusTop": 0.014,
+        "height": 0.076,
+        "rotation": [0, 0, 6],
+        "radialSegments": 10,
+        "color": "#fff5e6"
       },
       {
         "kind": "sphere",
-        "position": [-0.25, 0.085, -0.14],
-        "radius": 0.032,
-        "segments": 10,
-        "color": "#e85d75"
+        "position": [-0.264, 0.088, -0.04],
+        "radius": 0.046,
+        "scale": [1.14, 0.68, 1.14],
+        "rotation": [0, 0, 6],
+        "segments": 12,
+        "material": "ceramic",
+        "color": "#ec657c"
       },
       {
         "kind": "sphere",
-        "position": [-0.24, 0.105, -0.125],
-        "radius": 0.01,
+        "position": [-0.246, 0.114, -0.024],
+        "radius": 0.0095,
+        "scale": [1.1, 0.55, 1.1],
         "segments": 6,
-        "color": "#fff8ee"
-      },
-      {
-        "kind": "cylinder",
-        "position": [-0.18, 0.04, -0.2],
-        "radius": 0.011,
-        "height": 0.04,
-        "radialSegments": 8,
-        "color": "#fff8ee"
+        "color": "#fffcf5"
       },
       {
         "kind": "sphere",
-        "position": [-0.18, 0.072, -0.2],
-        "radius": 0.024,
+        "position": [-0.28, 0.111, -0.056],
+        "radius": 0.0085,
+        "scale": [1.1, 0.55, 1.1],
+        "segments": 6,
+        "color": "#fffcf5"
+      },
+      {
+        "kind": "cylinder",
+        "position": [-0.25, 0.032, 0.075],
+        "radius": 0.014,
+        "radiusTop": 0.01,
+        "height": 0.056,
+        "rotation": [5, 0, 6],
+        "radialSegments": 10,
+        "color": "#fff5e6"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.254, 0.066, 0.078],
+        "radius": 0.034,
+        "scale": [1.12, 0.68, 1.12],
+        "rotation": [5, 0, 6],
+        "segments": 10,
+        "material": "ceramic",
+        "color": "#f4896c"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.244, 0.086, 0.088],
+        "radius": 0.0075,
+        "scale": [1.1, 0.55, 1.1],
+        "segments": 6,
+        "color": "#fffcf5"
+      }
+    ]
+  },
+  {
+    "id": "furn-lush-bush",
+    "name": "森系奶油灌木丛",
+    "category": "植物",
+    "layer": "furniture",
+    "footprint": [1, 1],
+    "heightTier": "medium",
+    "connectGroup": "bush_hedge",
+    "envs": ["grassland"],
+    "source": "preset",
+    "primitives": [
+      {
+        "kind": "cylinder",
+        "position": [0, 0.03, 0],
+        "radius": 0.34,
+        "radiusTop": 0.27,
+        "height": 0.06,
+        "radialSegments": 20,
+        "material": "stone",
+        "color": "#75563B"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.055, 0],
+        "radius": 0.24,
+        "scale": [1.55, 0.22, 1.45],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#558947"
+      },
+      {
+        "kind": "cylinder",
+        "position": [0.02, 0.1, -0.01],
+        "radius": 0.062,
+        "radiusTop": 0.045,
+        "height": 0.14,
+        "radialSegments": 12,
+        "material": "wood",
+        "color": "#6B4C35"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.31, 0.036, 0.23],
+        "radius": 0.052,
+        "scale": [1.3, 0.62, 1.1],
+        "rotation": [0, 18, 0],
+        "segments": 12,
+        "material": "stone",
+        "color": "#B8A790"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.3, 0.034, -0.2],
+        "radius": 0.046,
+        "scale": [1.2, 0.58, 1.0],
+        "rotation": [0, -25, 0],
+        "segments": 12,
+        "material": "stone",
+        "color": "#9F8E79"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.22, 0.032, 0.26],
+        "radius": 0.042,
+        "scale": [1.1, 0.58, 1.25],
+        "segments": 10,
+        "material": "stone",
+        "color": "#C4B59F"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.14, 0.24],
+        "radius": 0.125,
+        "scale": [1.28, 0.72, 1.18],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#4E8245"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.24, 0.14, 0.22],
+        "radius": 0.12,
+        "scale": [1.22, 0.7, 1.22],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#558B49"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.22, 0.14, -0.22],
+        "radius": 0.12,
+        "scale": [1.2, 0.72, 1.18],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#4A7A41"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.22, 0.14, -0.22],
+        "radius": 0.122,
+        "scale": [1.24, 0.7, 1.18],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#528748"
+      },
+      {
+        "kind": "roundedBox",
+        "position": [0, 0.24, 0],
+        "size": [0.68, 0.26, 0.62],
+        "radius": 0.13,
+        "material": "foliage",
+        "color": "#4D8044"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.22, 0.23, 0.17],
+        "radius": 0.16,
+        "scale": [1.2, 0.85, 1.15],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#558B49"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.23, 0.24, 0.15],
+        "radius": 0.155,
+        "scale": [1.15, 0.88, 1.18],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#4F8346"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.21, 0.24, -0.18],
+        "radius": 0.15,
+        "scale": [1.18, 0.86, 1.12],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#4A7A41"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.21, 0.23, -0.17],
+        "radius": 0.155,
+        "scale": [1.15, 0.85, 1.15],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#538748"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.24, 0.37, 0.04],
+        "radius": 0.165,
+        "scale": [1.12, 0.92, 1.24],
+        "rotation": [8, 12, -10],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#649C4F"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.24, 0.38, -0.02],
+        "radius": 0.16,
+        "scale": [1.14, 0.9, 1.2],
+        "rotation": [-6, -10, 8],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#6EA754"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.02, 0.36, 0.22],
+        "radius": 0.165,
+        "scale": [1.26, 0.88, 1.08],
+        "rotation": [10, 0, 0],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#6FA855"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.03, 0.37, -0.22],
+        "radius": 0.16,
+        "scale": [1.22, 0.9, 1.08],
+        "rotation": [-8, 0, 0],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#5E954C"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.15, 0.44, 0.14],
+        "radius": 0.15,
+        "scale": [1.15, 0.92, 1.1],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#77B159"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.45, 0.12],
+        "radius": 0.145,
+        "scale": [1.12, 0.94, 1.15],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#71AC56"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.14, 0.46, -0.13],
+        "radius": 0.15,
+        "scale": [1.16, 0.94, 1.12],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#69A251"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.14, 0.44, -0.14],
+        "radius": 0.145,
+        "scale": [1.15, 0.9, 1.14],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#73AE57"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.3, 0.3, -0.06],
+        "radius": 0.115,
+        "scale": [1.1, 0.88, 1.2],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#5C9249"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.3, 0.31, 0.08],
+        "radius": 0.115,
+        "scale": [1.1, 0.86, 1.18],
+        "segments": 12,
+        "material": "foliage",
+        "color": "#649C4F"
+      },
+      {
+        "kind": "sphere",
+        "position": [0, 0.56, 0],
+        "radius": 0.175,
+        "scale": [1.22, 0.92, 1.18],
+        "segments": 18,
+        "material": "foliage",
+        "color": "#8CC560"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.13, 0.58, 0.07],
+        "radius": 0.135,
+        "scale": [1.12, 0.88, 1.12],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#98CF67"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.13, 0.57, -0.06],
+        "radius": 0.13,
+        "scale": [1.14, 0.86, 1.1],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#95CC64"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.04, 0.65, 0.04],
+        "radius": 0.115,
+        "scale": [1.15, 0.82, 1.12],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#A7DA71"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.09, 0.62, -0.08],
+        "radius": 0.105,
+        "scale": [1.1, 0.84, 1.1],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#9FD46B"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.15, 0.51, 0.14],
+        "radius": 0.105,
+        "scale": [1.15, 0.85, 1.08],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#85BE5B"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.18, 0.49, -0.1],
+        "radius": 0.1,
+        "scale": [1.12, 0.84, 1.12],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#89C15D"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.14, 0.64, 0.16],
+        "radius": 0.036,
+        "scale": [1.15, 0.72, 1.15],
+        "segments": 10,
+        "color": "#FFF8E8"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.14, 0.658, 0.172],
+        "radius": 0.017,
         "segments": 8,
-        "color": "#e85d75"
+        "color": "#FFDC6B"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.17, 0.61, 0.12],
+        "radius": 0.032,
+        "scale": [1.1, 0.75, 1.1],
+        "segments": 10,
+        "color": "#FFDBE2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.17, 0.625, 0.132],
+        "radius": 0.015,
+        "segments": 8,
+        "color": "#FFF5B8"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.715, -0.04],
+        "radius": 0.03,
+        "scale": [1.15, 0.7, 1.15],
+        "segments": 10,
+        "color": "#FFF7E2"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.06, 0.73, -0.035],
+        "radius": 0.014,
+        "segments": 8,
+        "color": "#F6BD4C"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.25, 0.44, 0.19],
+        "radius": 0.028,
+        "segments": 10,
+        "color": "#F08D74"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.24, 0.44, -0.15],
+        "radius": 0.026,
+        "segments": 10,
+        "color": "#F08D74"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.04, 0.45, 0.31],
+        "radius": 0.026,
+        "segments": 10,
+        "color": "#F6A6B2"
       }
     ]
   }

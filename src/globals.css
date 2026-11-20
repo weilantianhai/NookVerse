@@ -83,6 +83,16 @@
   --toy-moss: #2d5a44;
   --toy-mint: #539e79;
   --toy-sky: #4a6b82;
+
+  /* 2.5D 柔和有机游戏 UI 色彩令牌 */
+  --game-cream: #f7f3e4;
+  --game-cream-soft: #fbf8ee;
+  --game-slot: #ebe5d3;
+  --game-cocoa: #36312a;
+  --game-ink: #463b31;
+  --game-muted: #867969;
+  --game-butter: #f6d55c;
+  --game-sage: #86b963;
 }
 
 @theme inline {
@@ -189,30 +199,30 @@ body {
     background-size: 22px 22px, auto, auto, auto;
   }
 
-  /* 微缩玩具盒 / 绘本展签设计系统 */
+  /* 柔和化玩具沙盘基础令牌（去重黑描边） */
   .toy-panel {
-    background: rgba(255, 253, 247, 0.92);
-    border: 2px solid var(--toy-ink);
+    background: rgba(251, 248, 238, 0.96);
+    border: 1px solid rgba(70, 59, 49, 0.14);
     box-shadow:
-      0 6px 0 rgba(50, 39, 32, 0.14),
-      0 18px 34px -14px rgba(50, 39, 32, 0.22);
+      0 8px 24px -8px rgba(54, 49, 42, 0.22),
+      0 2px 6px rgba(54, 49, 42, 0.08);
     backdrop-filter: blur(14px);
   }
 
   .toy-panel-dark {
-    background: rgba(34, 46, 56, 0.9);
-    border: 2px solid #162029;
-    color: #f4f7fa;
+    background: rgba(54, 49, 42, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #faf6ea;
     box-shadow:
-      0 6px 0 rgba(16, 23, 30, 0.45),
-      0 18px 34px -14px rgba(10, 14, 18, 0.55);
+      0 10px 26px -10px rgba(24, 20, 16, 0.45),
+      0 2px 8px rgba(24, 20, 16, 0.2);
     backdrop-filter: blur(14px);
   }
 
   .toy-card {
-    background: var(--toy-cream);
-    border: 2px solid var(--toy-ink);
-    box-shadow: 0 4px 0 var(--toy-ink);
+    background: var(--game-cream-soft);
+    border: 1px solid rgba(70, 59, 49, 0.12);
+    box-shadow: 0 4px 14px -4px rgba(54, 49, 42, 0.14);
     transition:
       transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -221,17 +231,17 @@ body {
 
   .toy-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--toy-ink);
+    box-shadow: 0 8px 20px -6px rgba(54, 49, 42, 0.2);
   }
 
   .toy-card:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--toy-ink);
+    transform: translateY(1px);
+    box-shadow: 0 3px 10px -4px rgba(54, 49, 42, 0.14);
   }
 
   .toy-btn {
-    border: 2px solid var(--toy-ink);
-    box-shadow: 0 3px 0 var(--toy-ink);
+    border: 1px solid rgba(70, 59, 49, 0.14);
+    box-shadow: 0 3px 10px -3px rgba(54, 49, 42, 0.18);
     transition:
       transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -241,39 +251,126 @@ body {
 
   .toy-btn:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 4px 0 var(--toy-ink);
+    box-shadow: 0 5px 14px -4px rgba(54, 49, 42, 0.24);
   }
 
   .toy-btn:active:not(:disabled) {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 var(--toy-ink);
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px -2px rgba(54, 49, 42, 0.18);
   }
 
   .toy-pill {
-    border: 2px solid var(--toy-ink);
-    box-shadow: 0 2px 0 var(--toy-ink);
+    border: 1px solid rgba(70, 59, 49, 0.14);
+    box-shadow: 0 2px 8px -2px rgba(54, 49, 42, 0.14);
   }
 
   .toy-badge {
-    border: 1.5px solid var(--toy-ink);
-    box-shadow: 0 2px 0 rgba(50, 39, 32, 0.2);
+    border: 1px solid rgba(70, 59, 49, 0.12);
+    box-shadow: 0 2px 6px rgba(54, 49, 42, 0.1);
   }
 
   .toy-keycap {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.35rem;
-    height: 1.35rem;
+    min-width: 1.3rem;
+    height: 1.25rem;
     padding: 0 0.35rem;
     border-radius: 6px;
-    border: 1.5px solid var(--toy-ink);
-    background: #fffdf7;
-    color: var(--toy-ink);
+    border: 1px solid rgba(70, 59, 49, 0.18);
+    background: rgba(251, 248, 238, 0.94);
+    color: var(--game-ink);
     font-size: 10px;
     font-weight: 700;
     line-height: 1;
-    box-shadow: 0 2px 0 var(--toy-ink);
+    box-shadow: 0 1px 3px rgba(54, 49, 42, 0.14);
+  }
+
+  /* 2.5D 治愈手游感 HUD 组件类 */
+  .game-pill-dark {
+    background: rgba(54, 49, 42, 0.78);
+    color: #faf6ea;
+    border: 1px solid rgba(255, 250, 235, 0.14);
+    box-shadow:
+      0 8px 24px -8px rgba(24, 18, 12, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+  }
+
+  .game-btn-cream {
+    background: rgba(250, 246, 234, 0.94);
+    color: var(--game-ink);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 4px 14px -3px rgba(36, 28, 20, 0.28),
+      0 1px 3px rgba(36, 28, 20, 0.12);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 140ms ease;
+  }
+
+  .game-btn-cream:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.03);
+    background: #fffdf5;
+    box-shadow:
+      0 7px 18px -4px rgba(36, 28, 20, 0.32),
+      0 2px 5px rgba(36, 28, 20, 0.14);
+  }
+
+  .game-btn-cream:active:not(:disabled) {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  .game-btn-active {
+    background: var(--game-butter);
+    color: var(--game-ink);
+    border: 2px solid #fff9df;
+    box-shadow:
+      0 0 0 2px rgba(246, 213, 92, 0.45),
+      0 6px 16px -4px rgba(36, 28, 20, 0.32);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .game-panel-cream {
+    background: rgba(247, 243, 228, 0.97);
+    color: var(--game-ink);
+    border: 1.5px solid rgba(255, 252, 240, 0.9);
+    box-shadow:
+      0 20px 44px -12px rgba(30, 22, 14, 0.38),
+      0 4px 14px rgba(30, 22, 14, 0.14);
+    backdrop-filter: blur(16px);
+  }
+
+  .game-close-btn {
+    background: var(--game-cocoa);
+    color: #faf6ea;
+    border: 2px solid rgba(246, 213, 92, 0.85);
+    box-shadow: 0 4px 12px rgba(30, 22, 14, 0.3);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 140ms ease;
+  }
+
+  .game-close-btn:hover {
+    transform: scale(1.06);
+    background: #474037;
+  }
+
+  .game-close-btn:active {
+    transform: scale(0.95);
+  }
+
+  .game-vignette {
+    background:
+      linear-gradient(180deg, rgba(28, 22, 16, 0.14) 0%, rgba(28, 22, 16, 0) 16%),
+      linear-gradient(0deg, rgba(28, 22, 16, 0.18) 0%, rgba(28, 22, 16, 0) 18%);
+  }
+
+  .game-text-shadow {
+    text-shadow: 0 1px 4px rgba(24, 18, 12, 0.78), 0 0 2px rgba(24, 18, 12, 0.55);
   }
 
   .paper-panel {

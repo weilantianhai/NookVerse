@@ -83,21 +83,22 @@ export function PartPreview({
       camera={{ position: [3.1, 2.5, 3.6], fov: 33, near: 0.05, far: 40 }}
       gl={{
         antialias: true,
-        toneMapping: THREE.NeutralToneMapping,
-        toneMappingExposure: 1.02,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.03,
       }}
     >
       <OutlineResolutionSync />
       <color attach="background" args={["#f7efe1"]} />
-      <ambientLight intensity={0.46} color="#fff7eb" />
-      <hemisphereLight args={["#fff8ec", "#cbb597", 0.68]} />
+      <ambientLight intensity={0.48} color="#fff7eb" />
+      <hemisphereLight args={["#fff8ec", "#cbb597", 0.72]} />
       <directionalLight
         position={[3.6, 5.8, 3.2]}
-        intensity={1.75}
-        color="#fff4dd"
+        intensity={1.82}
+        color="#fff1cf"
         castShadow
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
+        shadow-radius={3.4}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-near={0.5}
         shadow-camera-far={18}
         shadow-camera-left={-3}

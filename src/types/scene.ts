@@ -110,6 +110,18 @@ export const ENV_META: Record<
   },
 };
 
+export const PART_MATERIAL_KINDS = [
+  "matte",
+  "wood",
+  "fabric",
+  "ceramic",
+  "foliage",
+  "water",
+  "stone",
+] as const;
+
+export type PartMaterialKind = (typeof PART_MATERIAL_KINDS)[number];
+
 export interface RoundedBoxPrimitive {
   kind: "roundedBox";
   /** 局部坐标（米），y 从部件底面起算。 */
@@ -119,6 +131,10 @@ export interface RoundedBoxPrimitive {
   radius?: number;
   /** 角度制，XYZ 欧拉顺序，与 three.js 一致。 */
   rotation?: Vec3Tuple;
+  /** 非均匀局部缩放 [x, y, z]，用于压扁/拉长有机曲面（如灌木叶簇、靠垫）。 */
+  scale?: Vec3Tuple;
+  /** 可选程序化微纹理材质类型。 */
+  material?: PartMaterialKind;
   color: string;
 }
 
@@ -126,9 +142,13 @@ export interface CylinderPrimitive {
   kind: "cylinder";
   position: Vec3Tuple;
   radius: number;
+  /** 可选顶面半径，省略时等于 radius；传更小值可塑造花盆/灯罩/锥形底座。 */
+  radiusTop?: number;
   height: number;
   radialSegments?: number;
   rotation?: Vec3Tuple;
+  scale?: Vec3Tuple;
+  material?: PartMaterialKind;
   color: string;
 }
 
@@ -138,6 +158,8 @@ export interface SpherePrimitive {
   radius: number;
   segments?: number;
   rotation?: Vec3Tuple;
+  scale?: Vec3Tuple;
+  material?: PartMaterialKind;
   color: string;
 }
 
@@ -150,6 +172,8 @@ export interface TorusPrimitive {
   tube: number;
   arc?: number;
   rotation?: Vec3Tuple;
+  scale?: Vec3Tuple;
+  material?: PartMaterialKind;
   color: string;
 }
 
@@ -160,6 +184,8 @@ export interface CapsulePrimitive {
   /** 圆柱段长度，总高 = length + 2 × radius */
   length: number;
   rotation?: Vec3Tuple;
+  scale?: Vec3Tuple;
+  material?: PartMaterialKind;
   color: string;
 }
 
@@ -302,11 +328,19 @@ const rotationVec = z.tuple([
   z.number().finite().min(-720).max(720),
   z.number().finite().min(-720).max(720),
 ]);
+const scaleVec = z.tuple([
+  z.number().finite().min(0.05).max(6),
+  z.number().finite().min(0.05).max(6),
+  z.number().finite().min(0.05).max(6),
+]);
+const materialSchema = z.enum(PART_MATERIAL_KINDS);
 const color = z.string().regex(HEX_COLOR, "颜色必须是 #RRGGBB");
 
 const base = {
   position: vec3,
   rotation: rotationVec.optional(),
+  scale: scaleVec.optional(),
+  material: materialSchema.optional(),
   color,
 };
 
@@ -325,6 +359,7 @@ export const primitiveSchema = z.discriminatedUnion("kind", [
     ...base,
     kind: z.literal("cylinder"),
     radius: z.number().finite().positive().max(4),
+    radiusTop: z.number().finite().min(0).max(4).optional(),
     height: z.number().finite().positive().max(8),
     radialSegments: z.number().int().min(3).max(64).optional(),
   }),
@@ -674,25 +709,39 @@ export type PrimitiveBounds = {
  * 宁可让校验偏严，也不允许预设悄悄穿出 footprint。
  */
 export function primitiveHalfExtents(primitive: PartPrimitive): Vec3Tuple {
+  const [sx, sy, sz] = primitive.scale ?? [1, 1, 1];
+  let baseHalf: Vec3Tuple;
   switch (primitive.kind) {
     case "roundedBox":
-      return [primitive.size[0] / 2, primitive.size[1] / 2, primitive.size[2] / 2];
-    case "cylinder":
-      return [primitive.radius, primitive.height / 2, primitive.radius];
+      baseHalf = [primitive.size[0] / 2, primitive.size[1] / 2, primitive.size[2] / 2];
+      break;
+    case "cylinder": {
+      const maxR = Math.max(primitive.radius, primitive.radiusTop ?? primitive.radius);
+      baseHalf = [maxR, primitive.height / 2, maxR];
+      break;
+    }
     case "sphere":
-      return [primitive.radius, primitive.radius, primitive.radius];
+      baseHalf = [primitive.radius, primitive.radius, primitive.radius];
+      break;
     case "torus": {
       const outer = primitive.radius + primitive.tube;
       // three.js TorusGeometry 默认位于 XY 平面，厚度沿 Z。
-      return [outer, outer, primitive.tube];
+      baseHalf = [outer, outer, primitive.tube];
+      break;
     }
     case "capsule":
-      return [
+      baseHalf = [
         primitive.radius,
         primitive.length / 2 + primitive.radius,
         primitive.radius,
       ];
+      break;
   }
+  return [
+    baseHalf[0] * Math.abs(sx),
+    baseHalf[1] * Math.abs(sy),
+    baseHalf[2] * Math.abs(sz),
+  ];
 }
 
 /** 与 three.js Euler('XYZ') 相同的旋转矩阵，压缩为 9 个数。 */

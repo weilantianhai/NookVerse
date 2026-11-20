@@ -175,6 +175,9 @@ export const DEFAULT_LAYOUTS_BY_ENV: Record<EnvId, SceneLayout> = {
     items: [
       item("prop-windmill", 1, 6),
       item("prop-garden-fountain", 8, 2),
+      item("furn-lush-bush", 1, 3, 90, { instanceId: "furn-lush-bush-starter-3" }),
+      item("furn-lush-bush", 9, 5, 0, { instanceId: "furn-lush-bush-starter-1" }),
+      item("furn-lush-bush", 9, 6, 0, { instanceId: "furn-lush-bush-starter-2" }),
       item("furn-wood-fence", 1, 9),
       item("furn-wood-fence", 3, 9, 0, {
         instanceId: "furn-wood-fence-starter-2",

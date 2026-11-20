@@ -41,6 +41,8 @@ export interface PartRendererProps {
   rotation?: Rotation;
   /** 地形方块上方是否还有叠放方块。 */
   hasTop?: boolean;
+  /** 地形方块相邻同层是否同样有上层叠块，用于无缝垂直峭壁融合。 */
+  topNeighbors?: NeighborFlags;
   /** 交互道具（篝火/风车等）当前激活状态。 */
   isActive?: boolean;
 }
@@ -94,16 +96,18 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
 }: PrimitiveMeshProps) {
   const color = colorOverride ?? primitive.color;
   const position = positionOverride ?? primitive.position;
+  const scale = primitive.scale ?? ([1, 1, 1] as [number, number, number]);
   const rotation = useMemo(
     () => degreesToRadians(primitive.rotation),
     [primitive.rotation],
   );
   const material = useMemo(
-    () => getToyToonMaterial(color, { ghost }),
-    [color, ghost],
+    () => getToyToonMaterial(color, { ghost, materialKind: primitive.material }),
+    [color, ghost, primitive.material],
   );
 
   const { geometry, outlineAngle, maxDim } = useMemo(() => {
+    const [sx, sy, sz] = primitive.scale ?? [1, 1, 1];
     switch (primitive.kind) {
       case "roundedBox": {
         const [w, h, d] = primitive.size;
@@ -119,20 +123,26 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
         return {
           geometry: getRoundedBoxGeometry(w, h, d, safeRadius),
           outlineAngle: 0,
-          maxDim: Math.max(w, h, d),
+          maxDim: Math.max(w * Math.abs(sx), h * Math.abs(sy), d * Math.abs(sz)),
         };
       }
-      case "cylinder":
+      case "cylinder": {
+        const rTop = primitive.radiusTop ?? primitive.radius;
+        const maxR = Math.max(primitive.radius, rTop);
         return {
           geometry: getCylinderGeometry(
-            primitive.radius,
+            rTop,
             primitive.radius,
             primitive.height,
             primitive.radialSegments ?? 24,
           ),
           outlineAngle: Math.PI,
-          maxDim: Math.max(primitive.radius * 2, primitive.height),
+          maxDim: Math.max(
+            maxR * 2 * Math.max(Math.abs(sx), Math.abs(sz)),
+            primitive.height * Math.abs(sy),
+          ),
         };
+      }
       case "sphere":
         return {
           geometry: getSphereGeometry(
@@ -141,7 +151,10 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
             14,
           ),
           outlineAngle: 0,
-          maxDim: primitive.radius * 2,
+          maxDim:
+            primitive.radius *
+            2 *
+            Math.max(Math.abs(sx), Math.abs(sy), Math.abs(sz)),
         };
       case "torus":
         return {
@@ -153,7 +166,10 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
             primitive.arc ?? Math.PI * 2,
           ),
           outlineAngle: 0,
-          maxDim: (primitive.radius + primitive.tube) * 2,
+          maxDim:
+            (primitive.radius + primitive.tube) *
+            2 *
+            Math.max(Math.abs(sx), Math.abs(sy), Math.abs(sz)),
         };
       case "capsule":
         return {
@@ -164,7 +180,10 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
             14,
           ),
           outlineAngle: 0,
-          maxDim: primitive.length + primitive.radius * 2,
+          maxDim: Math.max(
+            (primitive.length + primitive.radius * 2) * Math.abs(sy),
+            primitive.radius * 2 * Math.max(Math.abs(sx), Math.abs(sz)),
+          ),
         };
     }
   }, [primitive]);
@@ -178,6 +197,7 @@ const PrimitiveMesh = memo(function PrimitiveMesh({
     <mesh
       position={position}
       rotation={rotation}
+      scale={scale}
       geometry={geometry}
       material={material}
       castShadow={!ghost && !isMicroDetail}
@@ -203,10 +223,12 @@ const ConnectBridges = memo(function ConnectBridges({
   spec,
   local,
   hasTop,
+  topNeighbors,
 }: {
   spec: PartSpec;
   local: NeighborFlags;
   hasTop: boolean;
+  topNeighbors?: NeighborFlags;
 }) {
   const [width, depth] = spec.footprint;
   const anyNeighbor = local.n || local.e || local.s || local.w;
@@ -366,48 +388,164 @@ const ConnectBridges = memo(function ConnectBridges({
     );
   }
 
+  if (spec.connectGroup === "bush_hedge" && anyNeighbor) {
+    const soilMat = getToyToonMaterial("#75563B", { materialKind: "stone" });
+    const deepLeafMat = getToyToonMaterial("#4F8346", {
+      materialKind: "foliage",
+    });
+    const midLeafMat = getToyToonMaterial("#6CA454", {
+      materialKind: "foliage",
+    });
+    const topLeafMat = getToyToonMaterial("#8EC661", {
+      materialKind: "foliage",
+    });
+    const lobeGeo = getSphereGeometry(0.16, 14, 10);
+
+    const connectors: { pos: [number, number, number]; alongZ: boolean }[] = [];
+    if (local.n) connectors.push({ pos: [0, 0, -0.5], alongZ: true });
+    if (local.s) connectors.push({ pos: [0, 0, 0.5], alongZ: true });
+    if (local.e) connectors.push({ pos: [0.5, 0, 0], alongZ: false });
+    if (local.w) connectors.push({ pos: [-0.5, 0, 0], alongZ: false });
+
+    return (
+      <group>
+        {connectors.map((c, idx) => (
+          <group key={idx} position={c.pos}>
+            <mesh
+              position={[0, 0.032, 0]}
+              scale={c.alongZ ? [1.75, 0.22, 1.35] : [1.35, 0.22, 1.75]}
+              geometry={lobeGeo}
+              material={soilMat}
+              receiveShadow
+              raycast={NO_RAYCAST}
+            />
+            <mesh
+              position={[0, 0.22, 0]}
+              scale={c.alongZ ? [1.85, 1.04, 1.38] : [1.38, 1.04, 1.85]}
+              geometry={lobeGeo}
+              material={deepLeafMat}
+              castShadow
+              receiveShadow
+              raycast={NO_RAYCAST}
+            />
+            <mesh
+              position={[c.alongZ ? -0.1 : 0, 0.39, c.alongZ ? 0 : -0.1]}
+              scale={c.alongZ ? [1.62, 0.96, 1.25] : [1.25, 0.96, 1.62]}
+              geometry={lobeGeo}
+              material={midLeafMat}
+              castShadow
+              receiveShadow
+              raycast={NO_RAYCAST}
+            />
+            <mesh
+              position={[c.alongZ ? 0.08 : 0, 0.54, c.alongZ ? 0 : 0.08]}
+              scale={c.alongZ ? [1.3, 0.85, 1.08] : [1.08, 0.85, 1.3]}
+              geometry={lobeGeo}
+              material={topLeafMat}
+              castShadow
+              receiveShadow
+              raycast={NO_RAYCAST}
+            />
+          </group>
+        ))}
+      </group>
+    );
+  }
+
   if (spec.layer === "terrain") {
     const isGrass = spec.terrainKind === "grass";
-    const grassFringeMat = getToyToonMaterial("#8dba6c");
-    const grassLightMat = getToyToonMaterial("#9bc77a");
+    const isWater = spec.terrainKind === "water";
+    const isSoil = spec.terrainKind === "soil";
 
+    const cliffBaseMat = getToyToonMaterial(
+      isGrass ? "#75533A" : baseColor,
+      { materialKind: isWater ? "matte" : "stone" },
+    );
+    const cliffMidMat = getToyToonMaterial(
+      isGrass ? "#97714F" : baseColor,
+      { materialKind: isWater ? "matte" : "stone" },
+    );
+    const lipShadowMat = getToyToonMaterial("#684932", {
+      materialKind: "stone",
+    });
+    const turfCapMat = getToyToonMaterial(
+      isGrass ? "#89B864" : capColor,
+      { materialKind: isGrass ? "foliage" : isWater ? "water" : "stone" },
+    );
+    const lobeMidMat = getToyToonMaterial("#89B864", { materialKind: "foliage" });
+    const lobeBrightMat = getToyToonMaterial("#9ACA6D", {
+      materialKind: "foliage",
+    });
+    const lobeDeepMat = getToyToonMaterial("#79A957", {
+      materialKind: "foliage",
+    });
+    const pebbleMat = getToyToonMaterial("#B59879", { materialKind: "stone" });
+    const turfLobeGeo = getSphereGeometry(0.14, 14, 10);
+    const pebbleGeo = getSphereGeometry(0.04, 10, 8);
+
+    // 精确对齐方块实际截面宽度（plinth 0.91 / mid 0.92 / crease 0.90 / cap 0.96），消除横向拼接竖向凹槽
     const bridges: {
-      bodyPos: [number, number, number];
-      bodySize: [number, number, number];
+      dir: "n" | "s" | "e" | "w";
+      plinthPos: [number, number, number];
+      plinthSize: [number, number, number];
+      midPos: [number, number, number];
+      midSize: [number, number, number];
+      creasePos: [number, number, number];
+      creaseSize: [number, number, number];
       capPos: [number, number, number];
       capSize: [number, number, number];
     }[] = [];
 
     if (local.n) {
       bridges.push({
-        bodyPos: [0, 0.201, -0.5],
-        bodySize: [0.88, 0.402, 0.18],
-        capPos: [0, 0.431, -0.5],
-        capSize: [0.9, 0.104, 0.18],
+        dir: "n",
+        plinthPos: [0, 0.08, -0.5],
+        plinthSize: [0.91, 0.16, 0.22],
+        midPos: [0, 0.255, -0.5],
+        midSize: [0.92, 0.25, 0.22],
+        creasePos: [0, 0.385, -0.5],
+        creaseSize: [0.9, 0.06, 0.22],
+        capPos: [0, 0.438, -0.5],
+        capSize: [0.96, 0.116, 0.22],
       });
     }
     if (local.s) {
       bridges.push({
-        bodyPos: [0, 0.201, 0.5],
-        bodySize: [0.88, 0.402, 0.18],
-        capPos: [0, 0.431, 0.5],
-        capSize: [0.9, 0.104, 0.18],
+        dir: "s",
+        plinthPos: [0, 0.08, 0.5],
+        plinthSize: [0.91, 0.16, 0.22],
+        midPos: [0, 0.255, 0.5],
+        midSize: [0.92, 0.25, 0.22],
+        creasePos: [0, 0.385, 0.5],
+        creaseSize: [0.9, 0.06, 0.22],
+        capPos: [0, 0.438, 0.5],
+        capSize: [0.96, 0.116, 0.22],
       });
     }
     if (local.e) {
       bridges.push({
-        bodyPos: [0.5, 0.201, 0],
-        bodySize: [0.18, 0.402, 0.88],
-        capPos: [0.5, 0.431, 0],
-        capSize: [0.18, 0.104, 0.9],
+        dir: "e",
+        plinthPos: [0.5, 0.08, 0],
+        plinthSize: [0.22, 0.16, 0.91],
+        midPos: [0.5, 0.255, 0],
+        midSize: [0.22, 0.25, 0.92],
+        creasePos: [0.5, 0.385, 0],
+        creaseSize: [0.22, 0.06, 0.9],
+        capPos: [0.5, 0.438, 0],
+        capSize: [0.22, 0.116, 0.96],
       });
     }
     if (local.w) {
       bridges.push({
-        bodyPos: [-0.5, 0.201, 0],
-        bodySize: [0.18, 0.402, 0.88],
-        capPos: [-0.5, 0.431, 0],
-        capSize: [0.18, 0.104, 0.9],
+        dir: "w",
+        plinthPos: [-0.5, 0.08, 0],
+        plinthSize: [0.22, 0.16, 0.91],
+        midPos: [-0.5, 0.255, 0],
+        midSize: [0.22, 0.25, 0.92],
+        creasePos: [-0.5, 0.385, 0],
+        creaseSize: [0.22, 0.06, 0.9],
+        capPos: [-0.5, 0.438, 0],
+        capSize: [0.22, 0.116, 0.96],
       });
     }
 
@@ -415,88 +553,349 @@ const ConnectBridges = memo(function ConnectBridges({
       <group>
         {bridges.map((b, idx) => (
           <group key={idx}>
-            <mesh
-              position={b.bodyPos}
-              geometry={getBoxGeometry(...b.bodySize)}
-              material={baseMat}
-              receiveShadow
-              raycast={NO_RAYCAST}
-            />
-            <mesh
-              position={b.capPos}
-              geometry={getBoxGeometry(...b.capSize)}
-              material={capMat}
-              receiveShadow
-              raycast={NO_RAYCAST}
-            />
-          </group>
-        ))}
-
-        {/* 草方块外露边缘的三渲二草皮垂边 */}
-        {isGrass && !hasTop && (
-          <group>
-            {!local.s && (
-              <group position={[0, 0.365, 0.465]}>
+            {isGrass ? (
+              <>
                 <mesh
-                  position={[-0.22, 0, 0]}
-                  geometry={getRoundedBoxGeometry(0.28, 0.095, 0.045, 0.018)}
-                  material={grassFringeMat}
+                  position={b.plinthPos}
+                  geometry={getBoxGeometry(...b.plinthSize)}
+                  material={cliffBaseMat}
+                  receiveShadow
                   raycast={NO_RAYCAST}
                 />
                 <mesh
-                  position={[0.22, 0.01, 0]}
-                  geometry={getRoundedBoxGeometry(0.24, 0.08, 0.045, 0.018)}
-                  material={grassLightMat}
+                  position={b.midPos}
+                  geometry={getBoxGeometry(...b.midSize)}
+                  material={cliffMidMat}
+                  receiveShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={b.creasePos}
+                  geometry={getBoxGeometry(...b.creaseSize)}
+                  material={lipShadowMat}
+                  receiveShadow
+                  raycast={NO_RAYCAST}
+                />
+                {(!hasTop || !topNeighbors?.[b.dir]) && (
+                  <mesh
+                    position={b.capPos}
+                    geometry={getBoxGeometry(...b.capSize)}
+                    material={turfCapMat}
+                    receiveShadow
+                    raycast={NO_RAYCAST}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <mesh
+                  position={[b.midPos[0], 0.201, b.midPos[2]]}
+                  geometry={getBoxGeometry(
+                    b.dir === "e" || b.dir === "w" ? 0.2 : 0.92,
+                    0.402,
+                    b.dir === "n" || b.dir === "s" ? 0.2 : 0.92,
+                  )}
+                  material={cliffMidMat}
+                  receiveShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[b.capPos[0], 0.431, b.capPos[2]]}
+                  geometry={getBoxGeometry(
+                    b.dir === "e" || b.dir === "w" ? 0.2 : 0.94,
+                    0.104,
+                    b.dir === "n" || b.dir === "s" ? 0.2 : 0.94,
+                  )}
+                  material={isSoil ? turfCapMat : capMat}
+                  receiveShadow
+                  raycast={NO_RAYCAST}
+                />
+              </>
+            )}
+          </group>
+        ))}
+
+        {/* 被上层草方块压住时：仅对外露陡壁与同样有二层的邻边包裹暖土岩壁，不溢出到一层的绿草地上 */}
+        {isGrass && hasTop && (
+          <group>
+            {!local.n && (
+              <mesh
+                position={[0, 0.436, -0.442]}
+                geometry={getBoxGeometry(0.916, 0.132, 0.044)}
+                material={cliffMidMat}
+                castShadow
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {!local.s && (
+              <mesh
+                position={[0, 0.436, 0.442]}
+                geometry={getBoxGeometry(0.916, 0.132, 0.044)}
+                material={cliffMidMat}
+                castShadow
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {!local.e && (
+              <mesh
+                position={[0.442, 0.436, 0]}
+                geometry={getBoxGeometry(0.044, 0.132, 0.916)}
+                material={cliffMidMat}
+                castShadow
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {!local.w && (
+              <mesh
+                position={[-0.442, 0.436, 0]}
+                geometry={getBoxGeometry(0.044, 0.132, 0.916)}
+                material={cliffMidMat}
+                castShadow
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {local.n && topNeighbors?.n && (
+              <mesh
+                position={[0, 0.436, -0.5]}
+                geometry={getBoxGeometry(0.92, 0.132, 0.22)}
+                material={cliffMidMat}
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {local.s && topNeighbors?.s && (
+              <mesh
+                position={[0, 0.436, 0.5]}
+                geometry={getBoxGeometry(0.92, 0.132, 0.22)}
+                material={cliffMidMat}
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {local.e && topNeighbors?.e && (
+              <mesh
+                position={[0.5, 0.436, 0]}
+                geometry={getBoxGeometry(0.22, 0.132, 0.92)}
+                material={cliffMidMat}
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+            {local.w && topNeighbors?.w && (
+              <mesh
+                position={[-0.5, 0.436, 0]}
+                geometry={getBoxGeometry(0.22, 0.132, 0.92)}
+                material={cliffMidMat}
+                receiveShadow
+                raycast={NO_RAYCAST}
+              />
+            )}
+          </group>
+        )}
+
+        {/* 草方块外露边缘的奶油弧形草缘叶瓣（含跨缝桥接叶瓣）+ 岩壁嵌石 */}
+        {isGrass && !hasTop && (
+          <group>
+            {!local.s && (
+              <group position={[0, 0.398, 0.448]}>
+                <mesh
+                  position={[-0.3, -0.005, 0]}
+                  scale={[1.15, 0.58, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[-0.08, -0.014, 0.004]}
+                  scale={[1.05, 0.72, 0.4]}
+                  geometry={turfLobeGeo}
+                  material={lobeBrightMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0.14, 0.0, 0]}
+                  scale={[1.12, 0.52, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeDeepMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0.33, -0.01, 0.002]}
+                  scale={[0.92, 0.64, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                {local.e && (
+                  <mesh
+                    position={[0.5, -0.006, 0.002]}
+                    scale={[1.05, 0.62, 0.38]}
+                    geometry={turfLobeGeo}
+                    material={lobeBrightMat}
+                    castShadow
+                    raycast={NO_RAYCAST}
+                  />
+                )}
+                <mesh
+                  position={[-0.04, -0.22, -0.002]}
+                  scale={[1.3, 0.8, 0.52]}
+                  geometry={pebbleGeo}
+                  material={pebbleMat}
                   raycast={NO_RAYCAST}
                 />
               </group>
             )}
             {!local.n && (
-              <group position={[0, 0.365, -0.465]}>
+              <group position={[0, 0.398, -0.448]}>
                 <mesh
-                  position={[0.2, 0, 0]}
-                  geometry={getRoundedBoxGeometry(0.26, 0.09, 0.045, 0.018)}
-                  material={grassFringeMat}
+                  position={[-0.32, -0.008, 0]}
+                  scale={[1.0, 0.62, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeBrightMat}
+                  castShadow
                   raycast={NO_RAYCAST}
                 />
                 <mesh
-                  position={[-0.22, 0.01, 0]}
-                  geometry={getRoundedBoxGeometry(0.22, 0.075, 0.045, 0.018)}
-                  material={grassLightMat}
+                  position={[-0.09, 0.002, -0.002]}
+                  scale={[1.14, 0.54, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
                   raycast={NO_RAYCAST}
                 />
+                <mesh
+                  position={[0.15, -0.014, -0.004]}
+                  scale={[1.08, 0.7, 0.4]}
+                  geometry={turfLobeGeo}
+                  material={lobeDeepMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0.34, -0.004, 0]}
+                  scale={[0.9, 0.56, 0.38]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                {local.e && (
+                  <mesh
+                    position={[0.5, -0.008, -0.002]}
+                    scale={[1.05, 0.6, 0.38]}
+                    geometry={turfLobeGeo}
+                    material={lobeBrightMat}
+                    castShadow
+                    raycast={NO_RAYCAST}
+                  />
+                )}
               </group>
             )}
             {!local.e && (
-              <group position={[0.465, 0.365, 0]}>
+              <group position={[0.448, 0.398, 0]}>
                 <mesh
-                  position={[0, 0, -0.2]}
-                  geometry={getRoundedBoxGeometry(0.045, 0.09, 0.28, 0.018)}
-                  material={grassFringeMat}
+                  position={[0, -0.006, -0.31]}
+                  scale={[0.38, 0.62, 1.05]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
                   raycast={NO_RAYCAST}
                 />
                 <mesh
-                  position={[0, 0.01, 0.2]}
-                  geometry={getRoundedBoxGeometry(0.045, 0.075, 0.22, 0.018)}
-                  material={grassLightMat}
+                  position={[0.004, -0.014, -0.08]}
+                  scale={[0.4, 0.72, 1.1]}
+                  geometry={turfLobeGeo}
+                  material={lobeBrightMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0, 0.002, 0.14]}
+                  scale={[0.38, 0.54, 1.08]}
+                  geometry={turfLobeGeo}
+                  material={lobeDeepMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0.002, -0.01, 0.33]}
+                  scale={[0.38, 0.64, 0.94]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                {local.s && (
+                  <mesh
+                    position={[0.002, -0.006, 0.5]}
+                    scale={[0.38, 0.62, 1.05]}
+                    geometry={turfLobeGeo}
+                    material={lobeBrightMat}
+                    castShadow
+                    raycast={NO_RAYCAST}
+                  />
+                )}
+                <mesh
+                  position={[-0.002, -0.24, 0.14]}
+                  scale={[0.52, 0.82, 1.25]}
+                  geometry={pebbleGeo}
+                  material={pebbleMat}
                   raycast={NO_RAYCAST}
                 />
               </group>
             )}
             {!local.w && (
-              <group position={[-0.465, 0.365, 0]}>
+              <group position={[-0.448, 0.398, 0]}>
                 <mesh
-                  position={[0, 0, 0.2]}
-                  geometry={getRoundedBoxGeometry(0.045, 0.09, 0.26, 0.018)}
-                  material={grassFringeMat}
+                  position={[0, -0.008, -0.32]}
+                  scale={[0.38, 0.58, 1.02]}
+                  geometry={turfLobeGeo}
+                  material={lobeDeepMat}
+                  castShadow
                   raycast={NO_RAYCAST}
                 />
                 <mesh
-                  position={[0, 0.01, -0.2]}
-                  geometry={getRoundedBoxGeometry(0.045, 0.075, 0.22, 0.018)}
-                  material={grassLightMat}
+                  position={[-0.003, 0.0, -0.1]}
+                  scale={[0.38, 0.54, 1.12]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
                   raycast={NO_RAYCAST}
                 />
+                <mesh
+                  position={[-0.004, -0.014, 0.13]}
+                  scale={[0.4, 0.7, 1.06]}
+                  geometry={turfLobeGeo}
+                  material={lobeBrightMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                <mesh
+                  position={[0, -0.005, 0.33]}
+                  scale={[0.38, 0.6, 0.92]}
+                  geometry={turfLobeGeo}
+                  material={lobeMidMat}
+                  castShadow
+                  raycast={NO_RAYCAST}
+                />
+                {local.s && (
+                  <mesh
+                    position={[-0.002, -0.006, 0.5]}
+                    scale={[0.38, 0.62, 1.05]}
+                    geometry={turfLobeGeo}
+                    material={lobeDeepMat}
+                    castShadow
+                    raycast={NO_RAYCAST}
+                  />
+                )}
               </group>
             )}
           </group>
@@ -1152,6 +1551,7 @@ export const PartRenderer = memo(function PartRenderer({
   neighbors,
   rotation = 0,
   hasTop = false,
+  topNeighbors,
   isActive = true,
 }: PartRendererProps) {
   const badgeY = useMemo(() => {
@@ -1225,6 +1625,7 @@ export const PartRenderer = memo(function PartRenderer({
           spec={spec}
           local={localNeighbors}
           hasTop={hasTop}
+          topNeighbors={topNeighbors}
         />
       )}
 

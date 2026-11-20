@@ -22,7 +22,7 @@ const ORIGIN_Y = 50;
 const TILE_W = 62 / GRID_SIZE;
 const TILE_H = 32 / GRID_SIZE;
 const Y_SCALE = 10.5;
-const INK = "#322720";
+const INK = "rgba(74, 59, 46, 0.35)";
 
 function project(x: number, y: number, z: number): [number, number] {
   return [
@@ -371,14 +371,14 @@ export const SceneThumbnail = memo(function SceneThumbnail({
               points={wallLeft}
               fill={station ? "#344452" : "#efe2cc"}
               stroke={INK}
-              strokeWidth="1.3"
+              strokeWidth="0.8"
               strokeLinejoin="round"
             />
             <polygon
               points={wallBack}
               fill={station ? "#2b3946" : "#f8f0e2"}
               stroke={INK}
-              strokeWidth="1.3"
+              strokeWidth="0.8"
               strokeLinejoin="round"
             />
           </>
@@ -432,14 +432,14 @@ export const SceneThumbnail = memo(function SceneThumbnail({
           points={plinthLeft}
           fill={station ? "#4d6070" : grassland ? "#8d7352" : "#9c7350"}
           stroke={INK}
-          strokeWidth="1.3"
+          strokeWidth="0.8"
           strokeLinejoin="round"
         />
         <polygon
           points={plinthRight}
           fill={station ? "#374654" : grassland ? "#72593f" : "#785538"}
           stroke={INK}
-          strokeWidth="1.3"
+          strokeWidth="0.8"
           strokeLinejoin="round"
         />
 
@@ -450,7 +450,7 @@ export const SceneThumbnail = memo(function SceneThumbnail({
             station ? "#798c9c" : grassland ? "#9cc57c" : "#e7cfab"
           }
           stroke={INK}
-          strokeWidth="1.3"
+          strokeWidth="0.8"
           strokeLinejoin="round"
         />
         <g
@@ -661,7 +661,7 @@ export const SceneThumbnail = memo(function SceneThumbnail({
                   <g
                     fill="none"
                     stroke={INK}
-                    strokeWidth="0.85"
+                    strokeWidth="0.55"
                     strokeLinejoin="round"
                   >
                     <polygon points={prism.left} />
@@ -714,7 +714,7 @@ export const SceneThumbnail = memo(function SceneThumbnail({
                 <g
                   fill="none"
                   stroke={INK}
-                  strokeWidth="0.85"
+                  strokeWidth="0.55"
                   strokeLinejoin="round"
                 >
                   <polygon points={prism.left} />

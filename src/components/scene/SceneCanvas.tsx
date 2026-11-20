@@ -294,13 +294,13 @@ const FootprintGrid = memo(function FootprintGrid({
   const colors =
     envId === "room"
       ? mood === "night"
-        ? { line: "#b9ab94", boundary: "#e2c89c", lineOpacity: 0.32 }
-        : { line: "#9e8669", boundary: "#6b4f35", lineOpacity: 0.34 }
+        ? { line: "#b9ab94", boundary: "#e2c89c", lineOpacity: 0.22 }
+        : { line: "#9e8669", boundary: "#6b4f35", lineOpacity: 0.24 }
       : envId === "grassland"
         ? mood === "night"
-          ? { line: "#9fb894", boundary: "#d8e6c4", lineOpacity: 0.28 }
-          : { line: "#78956a", boundary: "#4e6f47", lineOpacity: 0.34 }
-        : { line: "#a8c7db", boundary: "#7fe0f8", lineOpacity: 0.32 };
+          ? { line: "#9fb894", boundary: "#d8e6c4", lineOpacity: 0.20 }
+          : { line: "#78956a", boundary: "#4e6f47", lineOpacity: 0.24 }
+        : { line: "#a8c7db", boundary: "#7fe0f8", lineOpacity: 0.22 };
 
   return (
     <group position={[0, 0.007, 0]}>
@@ -309,7 +309,7 @@ const FootprintGrid = memo(function FootprintGrid({
           <lineBasicMaterial
             color={colors.line}
             transparent
-            opacity={0.1}
+            opacity={0.08}
             depthWrite={false}
           />
         </lineSegments>
@@ -326,12 +326,12 @@ const FootprintGrid = memo(function FootprintGrid({
         <lineBasicMaterial
           color={colors.boundary}
           transparent
-          opacity={0.48}
+          opacity={0.34}
           depthWrite={false}
         />
       </lineSegments>
       <lineLoop geometry={boundary} raycast={NO_RAYCAST}>
-        <lineBasicMaterial color={colors.boundary} transparent opacity={0.85} />
+        <lineBasicMaterial color={colors.boundary} transparent opacity={0.62} />
       </lineLoop>
     </group>
   );
@@ -1656,8 +1656,8 @@ export const SceneCanvas = forwardRef<SceneCanvasHandle, SceneCanvasProps>(
         gl={{
           antialias: true,
           alpha: false,
-          toneMapping: THREE.NeutralToneMapping,
-          toneMappingExposure: 1.02,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.03,
         }}
       >
         <SceneContents {...props} onReady={handleReady} />

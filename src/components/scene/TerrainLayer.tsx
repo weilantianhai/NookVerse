@@ -10,6 +10,7 @@ import {
 } from "@/src/types/scene";
 import { PartRenderer } from "./PartRenderer";
 import { getPlaneGeometry } from "./geometryCache";
+import { resolveRenderSpec } from "./presetRefresh";
 import { INVISIBLE_HIT_MATERIAL } from "./toonMaterials";
 
 export interface TerrainGhostPreview {
@@ -56,6 +57,11 @@ const TerrainBlocks = memo(function TerrainBlocks({
       return Boolean(adjSpec && adjSpec.connectGroup === group);
     };
 
+    const matchTopAt = (x: number, z: number, level: number): boolean => {
+      const adj = lookup.get(`${x},${z}`);
+      return Boolean(adj && adj.blocks.length > level + 1);
+    };
+
     return terrain.flatMap((cell) => {
       const [wx, wz] = worldCenter(cell.x, cell.z);
       return cell.blocks.map((spec, index) => {
@@ -67,14 +73,23 @@ const TerrainBlocks = memo(function TerrainBlocks({
           w: matchAt(cell.x - 1, cell.z, index, group),
         };
         const hasTop = index < cell.blocks.length - 1;
+        const topNeighbors: NeighborFlags | undefined = hasTop
+          ? {
+              n: matchTopAt(cell.x, cell.z - 1, index),
+              s: matchTopAt(cell.x, cell.z + 1, index),
+              e: matchTopAt(cell.x + 1, cell.z, index),
+              w: matchTopAt(cell.x - 1, cell.z, index),
+            }
+          : undefined;
         return {
           key: `${cell.x}-${cell.z}-${index}`,
-          spec,
+          spec: resolveRenderSpec(spec),
           x: wx,
           y: index * TERRAIN_HEIGHT,
           z: wz,
           neighbors,
           hasTop,
+          topNeighbors,
         };
       });
     });
@@ -89,6 +104,7 @@ const TerrainBlocks = memo(function TerrainBlocks({
             raycastable={false}
             neighbors={block.neighbors}
             hasTop={block.hasTop}
+            topNeighbors={block.topNeighbors}
           />
           {/* 顶面无叠块时接收指针射线，消除高地地形的斜视角视差偏移 */}
           {interactive && !block.hasTop && (
@@ -120,6 +136,7 @@ const TerrainGhostView = memo(function TerrainGhostView({
 }: {
   ghost: TerrainGhostPreview;
 }) {
+  const renderSpec = useMemo(() => resolveRenderSpec(ghost.spec), [ghost.spec]);
   return (
     <group
       position={[
@@ -129,7 +146,7 @@ const TerrainGhostView = memo(function TerrainGhostView({
       ]}
     >
       <PartRenderer
-        spec={ghost.spec}
+        spec={renderSpec}
         ghost={ghost.valid ? "valid" : "invalid"}
         raycastable={false}
       />

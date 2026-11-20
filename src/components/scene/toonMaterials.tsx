@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { PartMaterialKind } from "@/src/types/scene";
 
 export type StageMood = "day" | "sunset" | "night";
 export type CameraPreset = "iso" | "front" | "top" | "close";
@@ -77,18 +78,18 @@ export const STAGE_MOOD_META: Record<
     label: "晴昼",
     short: "DAY",
     room: {
-      bg: "#efe4d2",
-      fog: "#efe4d2",
+      bg: "#f2e6d3",
+      fog: "#f2e6d3",
       skyTop: "#79bce8",
       skyBottom: "#e5f4fb",
-      sunColor: "#fff4d9",
-      sunIntensity: 1.72,
+      sunColor: "#fff1cf",
+      sunIntensity: 1.85,
       sunPos: [6.5, 11.5, 5.5],
       ambientColor: "#fff8eb",
-      ambientIntensity: 0.42,
+      ambientIntensity: 0.46,
       hemiSky: "#fff9ed",
-      hemiGround: "#cbb597",
-      hemiIntensity: 0.68,
+      hemiGround: "#c9ae92",
+      hemiIntensity: 0.72,
       lampIntensity: 1.4,
       shaftColor: "#fff4cf",
       shaftOpacity: 0.14,
@@ -119,18 +120,18 @@ export const STAGE_MOOD_META: Record<
       earthTerminator: "#63b7f2",
     },
     grassland: {
-      bg: "#dcebd3",
-      fog: "#dcebd3",
-      skyTop: "#8fcbe6",
-      skyBottom: "#eef8ed",
-      sunColor: "#fff4d2",
-      sunIntensity: 1.8,
+      bg: "#dff0d8",
+      fog: "#e3f1dc",
+      skyTop: "#84c7e8",
+      skyBottom: "#eef9ed",
+      sunColor: "#fff0c8",
+      sunIntensity: 1.92,
       sunPos: [7.5, 12.5, 5.2],
       ambientColor: "#fff8e8",
-      ambientIntensity: 0.44,
-      hemiSky: "#eaf6ff",
-      hemiGround: "#86a36d",
-      hemiIntensity: 0.7,
+      ambientIntensity: 0.48,
+      hemiSky: "#eef8ff",
+      hemiGround: "#849f6c",
+      hemiIntensity: 0.74,
       grassColor: "#8dba6c",
       grassAltColor: "#7aab5f",
       soilColor: "#a77a52",
@@ -297,19 +298,29 @@ export const CAMERA_PRESETS: Record<
   },
 };
 
-function createGradientTexture(steps: number[]): THREE.DataTexture {
-  const data = new Uint8Array(steps);
-  const texture = new THREE.DataTexture(data, steps.length, 1, THREE.RedFormat);
-  texture.minFilter = THREE.NearestFilter;
-  texture.magFilter = THREE.NearestFilter;
+function createStylizedRamp(shadowFloor: number, midShift: number): THREE.DataTexture {
+  const size = 64;
+  const data = new Uint8Array(size);
+  for (let i = 0; i < size; i += 1) {
+    const t = i / (size - 1);
+    const curved = Math.pow(t, 1 - (midShift - 0.5) * 0.8);
+    const smooth = curved * curved * (3 - 2 * curved);
+    const value = Math.round(
+      THREE.MathUtils.lerp(shadowFloor * 255, 255, smooth),
+    );
+    data[i] = Math.max(0, Math.min(255, value));
+  }
+  const texture = new THREE.DataTexture(data, size, 1, THREE.RedFormat);
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
   texture.generateMipmaps = false;
   texture.needsUpdate = true;
   return texture;
 }
 
-export const TOON_RAMP_3 = createGradientTexture([102, 188, 255]);
-export const TOON_RAMP_4 = createGradientTexture([92, 156, 214, 255]);
-export const TOON_RAMP_SOFT = createGradientTexture([108, 170, 220, 255]);
+export const TOON_RAMP_3 = createStylizedRamp(0.44, 0.52);
+export const TOON_RAMP_4 = createStylizedRamp(0.48, 0.48);
+export const TOON_RAMP_SOFT = createStylizedRamp(0.54, 0.44);
 
 const GRADIENT_MAP = {
   "3": TOON_RAMP_3,
@@ -320,12 +331,12 @@ const GRADIENT_MAP = {
 const materialCache = new Map<string, THREE.Material>();
 
 function applyToyToonShader(material: THREE.MeshToonMaterial) {
-  material.customProgramCacheKey = () => "nookverse-toy-toon-v2";
+  material.customProgramCacheKey = () => "nookverse-stylized-25d-v1";
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace(
         "void main() {",
-        "varying vec3 vToyWorldNormal;\nvoid main() {",
+        "varying vec3 vToyWorldNormal;\nvarying vec3 vToyWorldPos;\nvoid main() {",
       )
       .replace(
         "#include <normal_vertex>",
@@ -337,12 +348,21 @@ function applyToyToonShader(material: THREE.MeshToonMaterial) {
 \ttoyObjNormal = toyInstMat * toyObjNormal;
 #endif
 \tvToyWorldNormal = normalize( mat3( modelMatrix ) * toyObjNormal );`,
+      )
+      .replace(
+        "#include <worldpos_vertex>",
+        `#include <worldpos_vertex>
+\tvec4 toyLocalPos = vec4( transformed, 1.0 );
+#ifdef USE_INSTANCING
+\ttoyLocalPos = instanceMatrix * toyLocalPos;
+#endif
+\tvToyWorldPos = ( modelMatrix * toyLocalPos ).xyz;`,
       );
 
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "void main() {",
-        "varying vec3 vToyWorldNormal;\nvoid main() {",
+        "varying vec3 vToyWorldNormal;\nvarying vec3 vToyWorldPos;\nvoid main() {",
       )
       .replace(
         "#include <opaque_fragment>",
@@ -350,17 +370,29 @@ function applyToyToonShader(material: THREE.MeshToonMaterial) {
         vec3 toyViewDir = normalize( vViewPosition );
         vec3 toyWorldN = normalize( vToyWorldNormal );
         float toyNdotV = clamp( dot( normal, toyViewDir ), 0.0, 1.0 );
-        float toyRim = smoothstep( 0.60, 0.80, 1.0 - toyNdotV ) * clamp( toyWorldN.y * 0.52 + 0.62, 0.22, 1.0 );
-        float toyTopSheen = smoothstep( 0.36, 0.92, toyWorldN.y );
-        vec3 toySoftHalf = normalize( toyViewDir + vec3( 0.0, 0.72, 0.36 ) );
-        float toySoftSpec = pow( clamp( dot( normal, toySoftHalf ), 0.0, 1.0 ), 10.0 ) * smoothstep( 0.08, 0.65, toyWorldN.y );
+
+        // 地面伪 AO + 底面轻微柔暗，增强微缩积木立体扎根感
+        float toyGroundAo = mix( 0.88, 1.0, smoothstep( -0.02, 0.34, vToyWorldPos.y ) );
+        float toyUnderAo = 1.0 - clamp( -toyWorldN.y, 0.0, 1.0 ) * 0.11;
+        float toyAoStrength = 0.82 * ( 1.0 - clamp( length( totalEmissiveRadiance ), 0.0, 0.85 ) );
+        outgoingLight *= mix( 1.0, toyGroundAo * toyUnderAo, toyAoStrength );
+
+        // 暖色暗部提亮，去除死黑/灰脏暗面
+        float toyDirectLum = dot( reflectedLight.directDiffuse, vec3( 0.299, 0.587, 0.114 ) );
+        float toyShadowMask = 1.0 - smoothstep( 0.05, 0.50, toyDirectLum );
+        outgoingLight += ( diffuseColor.rgb * 0.85 + vec3( 0.04 ) ) * vec3( 0.23, 0.135, 0.155 ) * toyShadowMask * 0.34;
+
+        // 奶油粘土顶部柔光 + 柔和边缘轮光
+        float toyTopSheen = smoothstep( 0.28, 0.92, toyWorldN.y );
+        float toyRim = smoothstep( 0.58, 0.88, 1.0 - toyNdotV ) * clamp( toyWorldN.y * 0.5 + 0.65, 0.25, 1.0 );
+        vec3 toySoftHalf = normalize( toyViewDir + vec3( 0.18, 0.78, 0.35 ) );
+        float toySoftSpec = pow( clamp( dot( normal, toySoftHalf ), 0.0, 1.0 ), 8.0 ) * smoothstep( 0.06, 0.68, toyWorldN.y );
         float toyAlbedoLum = dot( diffuseColor.rgb, vec3( 0.299, 0.587, 0.114 ) );
-        float toyBrightGuard = 1.0 - clamp( toyAlbedoLum, 0.0, 1.0 ) * 0.38;
-        float toyShadowLift = 1.0 - smoothstep( 0.04, 0.38, dot( reflectedLight.directDiffuse, vec3( 0.299, 0.587, 0.114 ) ) );
-        outgoingLight += diffuseColor.rgb * toyTopSheen * 0.055;
-        outgoingLight += vec3( 1.0, 0.975, 0.92 ) * toySoftSpec * toyBrightGuard * 0.082;
-        outgoingLight += mix( diffuseColor.rgb, vec3( 1.0, 0.96, 0.90 ), 0.68 ) * toyRim * 0.165;
-        outgoingLight += ( diffuseColor.rgb * 0.88 + vec3( 0.03 ) ) * vec3( 0.18, 0.105, 0.082 ) * toyShadowLift * 0.30;
+        float toyBrightGuard = 1.0 - clamp( toyAlbedoLum, 0.0, 1.0 ) * 0.42;
+
+        outgoingLight += diffuseColor.rgb * toyTopSheen * 0.065;
+        outgoingLight += vec3( 1.0, 0.97, 0.90 ) * toySoftSpec * toyBrightGuard * 0.072;
+        outgoingLight += mix( diffuseColor.rgb, vec3( 1.0, 0.96, 0.89 ), 0.72 ) * toyRim * 0.145;
         #include <opaque_fragment>
         `,
       );
@@ -374,6 +406,7 @@ export interface ToyMaterialOptions {
   gradient?: keyof typeof GRADIENT_MAP;
   side?: THREE.Side;
   map?: THREE.Texture | null;
+  materialKind?: PartMaterialKind;
   transparent?: boolean;
   opacity?: number;
   depthWrite?: boolean;
@@ -390,9 +423,10 @@ export function getToyToonMaterial(
     ghost,
     emissive = "#000000",
     emissiveIntensity = 0,
-    gradient = "4",
+    gradient,
     side = THREE.FrontSide,
     map = null,
+    materialKind,
     transparent = false,
     opacity = 1,
     depthWrite = true,
@@ -417,14 +451,21 @@ export function getToyToonMaterial(
     return ghostMat;
   }
 
+  const effectiveMap =
+    map ?? (materialKind ? getPartMaterialTexture(materialKind) : null);
+  const effectiveGradient =
+    gradient ??
+    (materialKind === "ceramic" || materialKind === "water" ? "soft" : "4");
+
   const key = [
     "toon",
     color,
     emissive,
     emissiveIntensity.toFixed(2),
-    gradient,
+    effectiveGradient,
     side,
-    map ? map.uuid : "nomap",
+    materialKind ?? "matte",
+    effectiveMap ? effectiveMap.uuid : "nomap",
     transparent ? "t" : "o",
     opacity.toFixed(2),
     depthWrite ? "dw" : "ndw",
@@ -435,11 +476,11 @@ export function getToyToonMaterial(
 
   const mat = new THREE.MeshToonMaterial({
     color,
-    gradientMap: GRADIENT_MAP[gradient],
+    gradientMap: GRADIENT_MAP[effectiveGradient],
     emissive,
     emissiveIntensity,
     side,
-    map,
+    map: effectiveMap,
     transparent,
     opacity,
     depthWrite,
@@ -1008,4 +1049,173 @@ export function getGrasslandFloorTexture(): THREE.CanvasTexture | null {
 
   cachedGrasslandTexture = createTiledCanvasTexture(canvas, 4, 4);
   return cachedGrasslandTexture;
+}
+
+const partMaterialTextures = new Map<PartMaterialKind, THREE.CanvasTexture>();
+
+/**
+ * 为 PartPrimitive 的 material 字段生成轻量无缝微纹理（明度中性偏高，仅补充手绘质感而不变脏底色）。
+ */
+export function getPartMaterialTexture(
+  kind?: PartMaterialKind,
+): THREE.CanvasTexture | null {
+  if (!kind || kind === "matte" || kind === "ceramic") return null;
+  if (typeof document === "undefined") return null;
+
+  const cached = partMaterialTextures.get(kind);
+  if (cached) return cached;
+
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  const rand = (seed: number) => {
+    const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+
+  ctx.fillStyle = "#f5f5f3";
+  ctx.fillRect(0, 0, size, size);
+
+  if (kind === "foliage") {
+    for (let i = 0; i < 42; i += 1) {
+      const px = rand(i * 3 + 1) * size;
+      const py = rand(i * 3 + 2) * size;
+      const pr = 14 + rand(i * 3 + 3) * 20;
+      const bright = i % 3 === 0;
+      const tint = bright
+        ? "rgba(255, 255, 245, 0.28)"
+        : i % 2 === 0
+          ? "rgba(218, 224, 210, 0.24)"
+          : "rgba(232, 238, 224, 0.22)";
+
+      for (const ox of [-size, 0, size]) {
+        for (const oy of [-size, 0, size]) {
+          const cx = px + ox;
+          const cy = py + oy;
+          if (cx + pr < 0 || cx - pr > size || cy + pr < 0 || cy - pr > size) {
+            continue;
+          }
+          const grad = ctx.createRadialGradient(cx, cy, pr * 0.12, cx, cy, pr);
+          grad.addColorStop(0, tint);
+          grad.addColorStop(1, "rgba(245, 245, 243, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, pr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // 细腻叶簇微芽与点彩
+    for (let i = 0; i < 34; i += 1) {
+      const bx = rand(180 + i * 2) * size;
+      const by = rand(181 + i * 2) * size;
+      ctx.fillStyle =
+        i % 2 === 0 ? "rgba(255, 255, 248, 0.34)" : "rgba(196, 206, 186, 0.24)";
+      for (const ox of [-size, 0, size]) {
+        for (const oy of [-size, 0, size]) {
+          const x = bx + ox;
+          const y = by + oy;
+          if (x < -10 || x > size + 10 || y < -10 || y > size + 10) continue;
+          ctx.beginPath();
+          ctx.ellipse(x, y, 4.2, 2.3, rand(300 + i) * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+  } else if (kind === "stone") {
+    // 温和横向沉积岩层与微砾石颗粒
+    for (let y = 0; y < size; y += 32) {
+      ctx.fillStyle =
+        (y / 32) % 2 === 0
+          ? "rgba(224, 218, 210, 0.24)"
+          : "rgba(255, 252, 246, 0.2)";
+      ctx.fillRect(0, y, size, 14);
+    }
+    for (let i = 0; i < 48; i += 1) {
+      const px = rand(400 + i * 3) * size;
+      const py = rand(401 + i * 3) * size;
+      const rx = 4 + rand(402 + i * 3) * 9;
+      ctx.fillStyle =
+        i % 3 === 0
+          ? "rgba(255, 253, 248, 0.26)"
+          : "rgba(206, 198, 188, 0.24)";
+      for (const ox of [-size, 0, size]) {
+        for (const oy of [-size, 0, size]) {
+          const cx = px + ox;
+          const cy = py + oy;
+          if (cx + rx < 0 || cx - rx > size || cy + rx < 0 || cy - rx > size) {
+            continue;
+          }
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, rx * 0.68, rand(500 + i) * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+  } else if (kind === "wood") {
+    for (let y = 0; y < size; y += 16) {
+      ctx.fillStyle =
+        (y / 16) % 2 === 0
+          ? "rgba(232, 224, 212, 0.22)"
+          : "rgba(255, 252, 246, 0.16)";
+      ctx.fillRect(0, y, size, 8);
+    }
+    ctx.strokeStyle = "rgba(196, 182, 166, 0.24)";
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < 18; i += 1) {
+      const y = (i / 18) * size + rand(600 + i) * 6;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(
+        size * 0.33,
+        y + (rand(620 + i) - 0.5) * 6,
+        size * 0.66,
+        y - (rand(640 + i) - 0.5) * 6,
+        size,
+        y,
+      );
+      ctx.stroke();
+    }
+  } else if (kind === "fabric") {
+    ctx.strokeStyle = "rgba(218, 212, 202, 0.24)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < size; i += 8) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, size);
+      ctx.moveTo(0, i);
+      ctx.lineTo(size, i);
+      ctx.stroke();
+    }
+  } else if (kind === "water") {
+    for (let i = 0; i < 20; i += 1) {
+      const rx = 20 + rand(700 + i) * 28;
+      const cx0 = rand(720 + i) * size;
+      const cy0 = rand(740 + i) * size;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+      ctx.lineWidth = 2;
+      for (const ox of [-size, 0, size]) {
+        for (const oy of [-size, 0, size]) {
+          const cx = cx0 + ox;
+          const cy = cy0 + oy;
+          if (cx + rx < 0 || cx - rx > size || cy + rx < 0 || cy - rx > size) {
+            continue;
+          }
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, rx * 0.48, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  const repeat = kind === "foliage" || kind === "stone" ? 2 : 1;
+  const tex = createTiledCanvasTexture(canvas, repeat, repeat);
+  partMaterialTextures.set(kind, tex);
+  return tex;
 }

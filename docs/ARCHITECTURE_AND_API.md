@@ -2,7 +2,7 @@
 
 > 本文档面向项目协作者及其 AI 编程助手，梳理当前仓库的模块划分、核心数据契约、可用接口（Store / Engine / Rules / Renderer / API），以及**新增系统逻辑、新增场景舞台、新增 3D 建模**的标准接线流程。
 >
-> 如需了解美术渲染规范与不可破坏契约，请配合阅读 [VISUAL_HANDOFF.md](file:///d:/program/developHsienXinning/docs/VISUAL_HANDOFF.md) 与 [README.md](file:///d:/program/developHsienXinning/README.md)。
+> 如需了解美术渲染规范与不可破坏契约，请配合阅读 [VISUAL_HANDOFF.md](file:///d:/program/developHsienXinning/docs/VISUAL_HANDOFF.md) 与 [README.md](file:///d:/program/developHsienXinning/README.md)；若专注 **3D 参数化建模**，请直接阅读 [MODELING_GUIDE_FOR_AI.md](file:///d:/program/developHsienXinning/docs/MODELING_GUIDE_FOR_AI.md)。
 
 ---
 
@@ -119,7 +119,7 @@ developHsienXinning/
 - **`PartMount`**：`"floor" | "wall"`
 - **`Footprint`**：`[1, 1] | [2, 1] | [2, 2]`
 - **`Rotation`**：`0 | 90 | 180 | 270`
-- **`PartPrimitive`**：支持的几何体原语 `roundedBox | cylinder | sphere | torus | capsule`，带 `pos`、`rot`、`scale`、`color`、`radius` 等字段。
+- **`PartPrimitive`**：支持的几何体原语 `roundedBox | cylinder | sphere | torus | capsule`，带 `position`、`rotation`、`scale`（`[0.05, 6]`）、`material`（`matte | wood | fabric | ceramic | foliage | water | stone`）、`color`、`radius`（圆柱另支持 `radiusTop`）等字段。
 - **`PartSpec`**：道具规格定义，关键字段包括：
   - `id`, `name`, `layer`, `footprint`, `heightTier`, `primitives`
   - 可选：`envs?: EnvId[]`（限定可出现场景）、`mount?: "floor" | "wall"`、`surfaces?: SurfaceDef[]`（可放置小摆件的桌面/架面）、`interactiveType?: InteractiveType`、`behavior?: PartBehavior`、`connectGroup?: string`、`terrainKind?: TerrainKind`、`source: "preset" | "parametric"`
@@ -231,18 +231,22 @@ developHsienXinning/
    - `src/pages/EditorPage.tsx`（及舞台切换控件）：添加新场景的名称、图标与切换按钮；
    - `src/store/useAchievementStore.ts`（可选）：更新 `recordEnvEdited` 判定。
 
-### 指南 C：新增 3D 建模与可放置道具（`PartSpec`）
+### 指南 C：新增 / 升级 3D 建模与可放置道具（`PartSpec`）
+
+> 详细造型规范、2.5D 避坑清单与标准 6 步工作流请直接参阅 [MODELING_GUIDE_FOR_AI.md](file:///d:/program/developHsienXinning/docs/MODELING_GUIDE_FOR_AI.md)。
 
 1. **选择分类文件**：在 `src/data/presets/` 下选择对应 JSON（`furniture.json` / `props.json` / `rugs.json` / `outdoor.json` / `walls.json` / `terrain.json`）。
 2. **遵守硬性几何约束**：
    - `heightTier` 高度上限：`flat <= 0.06`、`terrain <= 0.5`、`low <= 0.5`、`medium <= 1.0`、`high <= 1.8`；
-   - 图元必须落在 `footprint`（`[1,1]` / `[2,1]` / `[2,2]`）对应的水平范围内，底部贴近 `y = 0`；
-   - 若定义 `surfaces`（可放物品的桌面/层板），视觉顶面高度必须与 `surfaces[].y` 严格一致，且支撑区域内不要放遮挡小摆件的装饰几何；
-   - 控制单个部件 `primitives` 数量在合理范围（建议 `<= 35`）以保持 60fps；小于 `0.08m` 的细节点缀会自动跳过描边。
+   - 图元必须落在 `footprint`（`[1,1]` / `[2,1]` / `[2,2]`）对应的水平范围内，底部贴近 `y = 0`（建议 `minY >= 0.002`）；
+   - 若定义 `surfaces`（可放物品的桌面/层板），视觉顶面高度必须与 `surfaces[].height` 严格一致，且支撑区域内不要放遮挡小摆件的装饰几何；
+   - 校验硬上限为 `48` 个图元，精选模型推荐控制为 `28–45` 个并搭配 `scale`、`cylinder.radiusTop` 与 `material` 微纹理；小于 `0.08m` 的细节点缀会自动跳过投影阴影；
+   - 升级已有预设时严禁改动 `id / layer / footprint / heightTier / mount / surfaceHeight / surfaces`，以确保 `resolveRenderSpec` 无损自动刷新旧存档。
 3. **保留特殊 ID 的图元顺序约定**（若复用 `PartRenderer.tsx` 内置特效）：
    - `prop-campfire`：最后 2 个图元会被火焰/烟雾 FX 替代；
    - `prop-windmill`：最后 4 个图元作为绕 `[0, 1.25, 0.18]` 旋转的扇叶；
-   - `prop-holo-globe`：前 3 个为底座，其余为全息旋转球体。
+   - `prop-holo-globe`：前 3 个为底座，其余为全息旋转球体；
+   - `prop-flower-patch`：在 `y ≈ 0.43 ± 0.05` 叠加 `FlowerBeeFX` 双蜜蜂盘旋特效，花朵最高点宜留在 `y <= 0.40`。
 4. **验证**：每次改完 JSON 立即运行 `npm run validate:presets` 检查包围盒与格式。
 
 ---

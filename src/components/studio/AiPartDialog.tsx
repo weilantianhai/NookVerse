@@ -4,6 +4,7 @@ import {
   Loader2Icon,
   SparklesIcon,
   WandSparklesIcon,
+  XIcon,
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -154,25 +155,28 @@ export function AiPartDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92dvh] max-w-5xl overflow-y-auto rounded-3xl border-2 border-[#322720] bg-[#fffcf4] p-0 shadow-[0_10px_0_rgba(50,39,32,0.2)] sm:max-w-5xl handheld-landscape:max-h-[94dvh]">
+      <DialogContent
+        showCloseButton={false}
+        className="game-panel-cream max-h-[92dvh] max-w-5xl overflow-y-auto rounded-[30px] border-0 bg-[#f7f3e4] p-0 sm:max-w-5xl handheld-landscape:max-h-[94dvh]"
+      >
         <div className="grid lg:grid-cols-[minmax(0,1fr)_390px] handheld-landscape:grid-cols-[minmax(0,1fr)_280px]">
           <div className="p-6 sm:p-7 handheld-landscape:p-4">
             <DialogHeader>
-              <span className="toy-badge inline-flex w-fit items-center gap-1.5 rounded-full bg-[#fef1d4] px-3 py-1 text-[10px] font-bold text-[#7d521d]">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#fef1c7] px-3 py-1 text-[10px] font-bold text-[#8a5c14]">
                 <SparklesIcon className="size-3 text-[#d96b4b]" />
                 AI 灵感造物工坊
               </span>
-              <DialogTitle className="font-display mt-2.5 text-2xl text-[#2f241d]">
+              <DialogTitle className="font-display mt-2.5 text-2xl text-[#36312a]">
                 用一句话，造一件专属手办家具
               </DialogTitle>
-              <DialogDescription className="max-w-lg text-xs leading-5 text-[#78695a]">
+              <DialogDescription className="max-w-lg text-xs leading-5 text-[#867969]">
                 设定摆放层级与尺寸规格，再描述造型和配色；生成的部件会立刻进入你的个人部件盒。
               </DialogDescription>
             </DialogHeader>
 
             <div className="mt-6 space-y-5">
               <fieldset>
-                <legend className="mb-2 text-xs font-bold text-[#2f241d]">
+                <legend className="mb-2 text-xs font-bold text-[#36312a]">
                   1. 选择所在层级
                 </legend>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -188,10 +192,10 @@ export function AiPartDialog({
                           setResult(null);
                         }}
                         className={cn(
-                          "toy-card rounded-2xl px-3 py-2.5 text-left",
+                          "rounded-2xl px-3 py-2.5 text-left transition-all",
                           active
-                            ? "bg-[#2d5a44] text-[#fffcf5]"
-                            : "bg-[#fffcf4] text-[#2f241d]",
+                            ? "bg-[#86b963] text-white shadow-sm ring-2 ring-[#fff9df]"
+                            : "bg-[#fbf8ee] text-[#36312a] shadow-xs hover:bg-[#fffdf6]",
                         )}
                       >
                         <span className="block text-sm font-bold">
@@ -200,7 +204,7 @@ export function AiPartDialog({
                         <span
                           className={cn(
                             "mt-0.5 block text-[10px] leading-4",
-                            active ? "text-[#fffcf5]/80" : "text-[#78695a]",
+                            active ? "text-white/85" : "text-[#867969]",
                           )}
                         >
                           {LAYER_META[value].description}
@@ -212,7 +216,7 @@ export function AiPartDialog({
               </fieldset>
 
               <fieldset>
-                <legend className="mb-2 text-xs font-bold text-[#2f241d]">
+                <legend className="mb-2 text-xs font-bold text-[#36312a]">
                   2. 占地规格
                 </legend>
                 <div className="flex flex-wrap gap-2.5">
@@ -227,10 +231,10 @@ export function AiPartDialog({
                           setResult(null);
                         }}
                         className={cn(
-                          "toy-card flex min-w-28 items-center gap-3 rounded-2xl px-3.5 py-2 text-sm",
+                          "flex min-w-28 items-center gap-3 rounded-2xl px-3.5 py-2 text-sm transition-all",
                           selected
-                            ? "bg-[#f4be54] text-[#322720]"
-                            : "bg-[#fffcf4] text-[#2f241d]",
+                            ? "game-btn-active"
+                            : "bg-[#fbf8ee] text-[#36312a] shadow-xs hover:bg-[#fffdf6]",
                         )}
                       >
                         <FootprintMini footprint={value} />
@@ -249,7 +253,7 @@ export function AiPartDialog({
               </fieldset>
 
               <fieldset>
-                <legend className="mb-2 text-xs font-bold text-[#2f241d]">
+                <legend className="mb-2 text-xs font-bold text-[#36312a]">
                   3. 高度档位
                 </legend>
                 <div className="flex flex-wrap gap-2">
@@ -266,10 +270,10 @@ export function AiPartDialog({
                           setResult(null);
                         }}
                         className={cn(
-                          "toy-btn rounded-xl px-3 py-1.5 text-xs font-bold",
+                          "rounded-full px-3.5 py-1.5 text-xs font-bold transition-all",
                           active
-                            ? "bg-[#2d5a44] text-[#fffcf5]"
-                            : "bg-[#fffcf4] text-[#322720]",
+                            ? "bg-[#36312a] text-[#faf6ea] shadow-xs"
+                            : "bg-[#fbf8ee] text-[#463b31] shadow-xs hover:bg-[#ebe5d3]",
                           disabled && "cursor-not-allowed opacity-35",
                         )}
                       >
@@ -284,11 +288,11 @@ export function AiPartDialog({
                 <div className="mb-2 flex items-end justify-between">
                   <label
                     htmlFor="ai-prompt"
-                    className="text-xs font-bold text-[#2f241d]"
+                    className="text-xs font-bold text-[#36312a]"
                   >
                     4. 描述外观与配色
                   </label>
-                  <span className="text-[10px] font-bold tabular-nums text-[#78695a]">
+                  <span className="text-[10px] font-bold tabular-nums text-[#867969]">
                     {prompt.length} / 300
                   </span>
                 </div>
@@ -301,7 +305,7 @@ export function AiPartDialog({
                   }}
                   rows={3}
                   placeholder={`例如：${example}`}
-                  className="min-h-24 resize-none rounded-2xl border-2 border-[#322720]/30 bg-[#fffaf0] text-sm leading-6 focus-visible:border-[#2d5a44]"
+                  className="min-h-24 resize-none rounded-2xl border border-[#463b31]/15 bg-[#fbf8ee] text-sm leading-6 focus-visible:border-[#86b963]"
                 />
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {PROMPT_EXAMPLES.map((item) => (
@@ -312,7 +316,7 @@ export function AiPartDialog({
                         setPrompt(item);
                         setResult(null);
                       }}
-                      className="rounded-full border border-[#322720]/25 bg-[#f4ebd9] px-2.5 py-1 text-[10px] font-semibold text-[#5f5043] transition-colors hover:border-[#322720] hover:bg-[#fef1d4] hover:text-[#2f241d]"
+                      className="rounded-full bg-[#ebe5d3] px-2.5 py-1 text-[10px] font-semibold text-[#6b5e50] transition-colors hover:bg-[#fef1c7] hover:text-[#36312a]"
                     >
                       {item}
                     </button>
@@ -321,7 +325,7 @@ export function AiPartDialog({
               </div>
 
               {error && (
-                <p className="rounded-xl border-2 border-[#d04e38] bg-[#fde2d8] px-3 py-2 text-xs font-bold text-[#9c2818]">
+                <p className="rounded-2xl bg-[#fde2d8] px-3 py-2 text-xs font-bold text-[#9c2818]">
                   {error}
                 </p>
               )}
@@ -332,7 +336,7 @@ export function AiPartDialog({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 disabled={loading || confirming}
-                className="toy-btn h-10 rounded-xl bg-[#efe5d4] px-4 text-xs font-bold text-[#322720]"
+                className="h-10 rounded-full bg-[#ebe5d3] px-5 text-xs font-bold text-[#463b31] transition-colors hover:bg-[#dfd7c2]"
               >
                 先逛逛
               </button>
@@ -340,7 +344,7 @@ export function AiPartDialog({
                 type="button"
                 onClick={handleGenerate}
                 disabled={!canGenerate}
-                className="toy-btn inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#f4be54] px-5 text-xs font-bold text-[#322720] hover:bg-[#f7c86b] disabled:opacity-50"
+                className="game-btn-active inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 text-xs font-bold disabled:opacity-50"
               >
                 {loading ? (
                   <>
@@ -357,30 +361,39 @@ export function AiPartDialog({
             </DialogFooter>
           </div>
 
-          {/* 右侧：手办转台实时预览 */}
-          <aside className="flex flex-col border-t-2 border-[#322720] bg-[#f4ebd9] lg:border-l-2 lg:border-t-0 handheld-landscape:border-l-2 handheld-landscape:border-t-0">
-            <div className="flex items-center justify-between px-5 pt-5">
+          {/* 右侧：深可可手办转台实时预览（对标参考图四双拼卡片） */}
+          <aside className="relative flex flex-col bg-[#36312a] text-[#faf6ea]">
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              aria-label="关闭造物弹窗"
+              className="game-close-btn absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-full"
+            >
+              <XIcon className="size-4" />
+            </button>
+
+            <div className="flex items-center justify-between px-5 pr-14 pt-5">
               <div className="min-w-0">
-                <p className="text-[10px] font-bold tracking-[0.22em] text-[#8c7c6b]">
+                <p className="text-[10px] font-bold tracking-[0.2em] text-[#d5cbb8]/75">
                   手办转台预览
                 </p>
-                <p className="font-display mt-0.5 truncate text-lg text-[#2f241d]">
+                <p className="font-display mt-0.5 truncate text-lg text-[#faf6ea]">
                   {specTitle}
                 </p>
               </div>
               {result && (
-                <span className="toy-badge rounded-full bg-[#fffcf4] px-2.5 py-0.5 text-[10px] font-bold text-[#2d5a44]">
+                <span className="rounded-full bg-[#4a4339] px-2.5 py-0.5 text-[10px] font-bold text-[#f6d55c]">
                   {result.source === "deepseek" ? "DeepSeek" : "本地兜底"}
                 </span>
               )}
             </div>
 
-            <div className="relative m-4 flex-1 overflow-hidden rounded-2xl border-2 border-[#322720] bg-[#f7efe1] shadow-[0_4px_0_rgba(50,39,32,0.16)]">
+            <div className="relative m-4 flex-1 overflow-hidden rounded-[22px] bg-[#f7efe1] shadow-inner">
               {result ? (
                 <PartPreview spec={result.spec} className="h-72 w-full handheld-landscape:h-44 lg:h-full" />
               ) : (
                 <div className="flex h-64 flex-col items-center justify-center gap-3 px-8 text-center text-[#78695a] handheld-landscape:h-44 lg:h-full">
-                  <span className="toy-badge grid size-14 place-items-center rounded-2xl bg-[#fffcf4] text-[#2d5a44]">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-[#fbf8ee] text-[#6e8f53] shadow-xs">
                     {layer === "rug" ? (
                       <BoxIcon className="size-6" />
                     ) : (
@@ -388,7 +401,7 @@ export function AiPartDialog({
                     )}
                   </span>
                   <p className="text-xs font-medium leading-5">
-                    生成后会出现在三渲二转台上。
+                    生成后会出现在 2.5D 转台上。
                     <br />
                     按住可 360° 环视细节。
                   </p>
@@ -399,34 +412,34 @@ export function AiPartDialog({
             {result && (
               <div className="px-5">
                 <div className="mb-3 grid grid-cols-2 gap-2 text-[11px] font-bold">
-                  <div className="rounded-xl border border-[#322720]/20 bg-[#fffcf4] px-2.5 py-1.5">
-                    <span className="block text-[9px] text-[#8c7c6b]">层级</span>
+                  <div className="rounded-xl bg-[#474037] px-2.5 py-1.5 text-[#faf6ea]">
+                    <span className="block text-[9px] text-[#c7bdab]">层级</span>
                     {LAYER_META[result.spec.layer].label}
                   </div>
-                  <div className="rounded-xl border border-[#322720]/20 bg-[#fffcf4] px-2.5 py-1.5">
-                    <span className="block text-[9px] text-[#8c7c6b]">占地</span>
+                  <div className="rounded-xl bg-[#474037] px-2.5 py-1.5 text-[#faf6ea]">
+                    <span className="block text-[9px] text-[#c7bdab]">占地</span>
                     {FOOTPRINT_LABEL[result.spec.footprint.join(",")]}
                   </div>
-                  <div className="rounded-xl border border-[#322720]/20 bg-[#fffcf4] px-2.5 py-1.5">
-                    <span className="block text-[9px] text-[#8c7c6b]">高度</span>
+                  <div className="rounded-xl bg-[#474037] px-2.5 py-1.5 text-[#faf6ea]">
+                    <span className="block text-[9px] text-[#c7bdab]">高度</span>
                     {HEIGHT_TIER_LABEL[result.spec.heightTier]}
                   </div>
-                  <div className="rounded-xl border border-[#322720]/20 bg-[#fffcf4] px-2.5 py-1.5">
-                    <span className="block text-[9px] text-[#8c7c6b]">图元</span>
+                  <div className="rounded-xl bg-[#474037] px-2.5 py-1.5 text-[#faf6ea]">
+                    <span className="block text-[9px] text-[#c7bdab]">图元</span>
                     {result.spec.primitives.length} 个
                   </div>
                 </div>
                 {result.warning && (
-                  <p className="mb-2.5 text-[10px] font-semibold leading-4 text-[#9b5b16]">
+                  <p className="mb-2.5 text-[10px] font-semibold leading-4 text-[#f6d55c]">
                     {result.warning}
                   </p>
                 )}
                 <div className="mb-3 flex items-center gap-2.5">
                   <PartGlyph
                     spec={result.spec}
-                    className="size-10 shrink-0 rounded-xl border border-[#322720]/20"
+                    className="size-10 shrink-0 rounded-xl"
                   />
-                  <p className="line-clamp-2 text-[10px] font-medium leading-4 text-[#6b5d4f]">
+                  <p className="line-clamp-2 text-[10px] font-medium leading-4 text-[#ded6c6]">
                     {result.spec.prompt ?? "参数化生成的部件"}
                   </p>
                 </div>
@@ -438,7 +451,7 @@ export function AiPartDialog({
                 type="button"
                 disabled={!result || confirming}
                 onClick={handleConfirm}
-                className="toy-btn flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#2d5a44] text-xs font-bold text-[#fffcf5] hover:bg-[#356950] disabled:opacity-45"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#86b963] text-xs font-bold text-white shadow-md transition-all hover:bg-[#95c772] disabled:opacity-45"
               >
                 {confirming ? (
                   <>
@@ -452,7 +465,7 @@ export function AiPartDialog({
                   </>
                 )}
               </button>
-              <p className="mt-2 text-center text-[10px] font-medium text-[#78695a]">
+              <p className="mt-2 text-center text-[10px] font-medium text-[#c7bdab]">
                 入库后自动选中，点击网格或拖入即可安放
               </p>
             </div>

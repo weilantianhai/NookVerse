@@ -13,74 +13,122 @@
     "primitives": [
       {
         "kind": "roundedBox",
-        "position": [0, 0.2, 0],
-        "size": [0.92, 0.4, 0.92],
-        "radius": 0.06,
-        "color": "#8f6d4c"
+        "position": [0, 0.08, 0],
+        "size": [0.91, 0.16, 0.91],
+        "radius": 0.045,
+        "material": "stone",
+        "color": "#75533A"
       },
       {
         "kind": "roundedBox",
-        "position": [0, 0.43, 0],
-        "size": [0.95, 0.11, 0.95],
-        "radius": 0.048,
-        "color": "#8dba6c"
+        "position": [0, 0.255, 0],
+        "size": [0.92, 0.25, 0.92],
+        "radius": 0.055,
+        "material": "stone",
+        "color": "#97714F"
       },
       {
         "kind": "roundedBox",
-        "position": [-0.22, 0.465, 0.22],
-        "size": [0.22, 0.05, 0.18],
-        "radius": 0.022,
-        "color": "#a2cf7f"
+        "position": [0, 0.385, 0],
+        "size": [0.9, 0.06, 0.9],
+        "radius": 0.025,
+        "material": "stone",
+        "color": "#684932"
       },
       {
         "kind": "roundedBox",
-        "position": [0.24, 0.46, -0.18],
-        "size": [0.18, 0.045, 0.22],
-        "radius": 0.02,
-        "color": "#7eab60"
+        "position": [0, 0.438, 0],
+        "size": [0.96, 0.116, 0.96],
+        "radius": 0.052,
+        "material": "foliage",
+        "color": "#89B864"
       },
       {
         "kind": "sphere",
-        "position": [-0.26, 0.468, -0.22],
-        "radius": 0.028,
-        "segments": 12,
-        "color": "#fff8e8"
+        "position": [-0.19, 0.478, 0.16],
+        "radius": 0.16,
+        "scale": [1.35, 0.125, 1.1],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#A5D372"
       },
       {
         "kind": "sphere",
-        "position": [-0.2, 0.468, -0.25],
-        "radius": 0.026,
+        "position": [0.21, 0.476, -0.17],
+        "radius": 0.14,
+        "scale": [1.15, 0.12, 1.3],
+        "segments": 16,
+        "material": "foliage",
+        "color": "#76A853"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.16, 0.475, 0.22],
+        "radius": 0.1,
+        "scale": [1.2, 0.12, 0.95],
+        "segments": 14,
+        "material": "foliage",
+        "color": "#98C968"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.22, 0.21, 0.442],
+        "radius": 0.044,
+        "scale": [1.35, 0.85, 0.55],
         "segments": 10,
-        "color": "#f6a6b2"
+        "material": "stone",
+        "color": "#BBA082"
       },
       {
         "kind": "sphere",
-        "position": [0.24, 0.468, 0.24],
-        "radius": 0.028,
-        "segments": 12,
-        "color": "#ffe17d"
-      },
-      {
-        "kind": "sphere",
-        "position": [0.18, 0.22, 0.44],
-        "radius": 0.048,
+        "position": [-0.24, 0.14, 0.442],
+        "radius": 0.036,
+        "scale": [1.25, 0.8, 0.55],
         "segments": 10,
-        "color": "#b49777"
+        "material": "stone",
+        "color": "#A58667"
       },
       {
         "kind": "sphere",
-        "position": [-0.24, 0.16, 0.44],
+        "position": [0.442, 0.22, -0.18],
+        "radius": 0.042,
+        "scale": [0.55, 0.85, 1.35],
+        "segments": 10,
+        "material": "stone",
+        "color": "#B29576"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.442, 0.17, 0.19],
         "radius": 0.038,
+        "scale": [0.55, 0.82, 1.3],
         "segments": 10,
-        "color": "#a28263"
+        "material": "stone",
+        "color": "#8F7054"
       },
       {
-        "kind": "cylinder",
-        "position": [0.08, 0.475, 0.3],
-        "radius": 0.032,
-        "height": 0.05,
-        "radialSegments": 10,
-        "color": "#74a35c"
+        "kind": "sphere",
+        "position": [-0.3, 0.483, -0.27],
+        "radius": 0.022,
+        "scale": [1.1, 0.65, 1.1],
+        "segments": 10,
+        "color": "#FFF8E6"
+      },
+      {
+        "kind": "sphere",
+        "position": [-0.25, 0.482, -0.3],
+        "radius": 0.019,
+        "scale": [1.1, 0.65, 1.1],
+        "segments": 10,
+        "color": "#F6A9B6"
+      },
+      {
+        "kind": "sphere",
+        "position": [0.3, 0.483, 0.28],
+        "radius": 0.021,
+        "scale": [1.1, 0.65, 1.1],
+        "segments": 10,
+        "color": "#FFE37D"
       }
     ]
   },
@@ -108,6 +156,7 @@
         "position": [0, 0.43, 0],
         "size": [0.94, 0.11, 0.94],
         "radius": 0.048,
+        "material": "water",
         "color": "#84cedb"
       },
       {
@@ -116,6 +165,7 @@
         "radius": 0.12,
         "height": 0.018,
         "radialSegments": 28,
+        "material": "foliage",
         "color": "#93c978"
       },
       {
@@ -166,6 +216,7 @@
         "position": [0, 0.2, 0],
         "size": [0.92, 0.4, 0.92],
         "radius": 0.06,
+        "material": "stone",
         "color": "#aa7c55"
       },
       {
@@ -173,6 +224,7 @@
         "position": [0, 0.43, 0],
         "size": [0.94, 0.11, 0.94],
         "radius": 0.048,
+        "material": "stone",
         "color": "#d9ad79"
       },
       {
@@ -180,6 +232,7 @@
         "position": [-0.25, 0.452, -0.2],
         "radius": 0.042,
         "segments": 12,
+        "material": "stone",
         "color": "#e6c391"
       },
       {
@@ -187,6 +240,7 @@
         "position": [0.2, 0.45, 0.24],
         "radius": 0.048,
         "segments": 10,
+        "material": "stone",
         "color": "#9a6f4b"
       },
       {
@@ -194,6 +248,7 @@
         "position": [0.16, 0.45, -0.18],
         "radius": 0.04,
         "segments": 10,
+        "material": "stone",
         "color": "#ccb7a1"
       },
       {
@@ -209,6 +264,7 @@
         "position": [0.14, 0.22, 0.44],
         "radius": 0.045,
         "segments": 10,
+        "material": "stone",
         "color": "#c9a583"
       }
     ]
